@@ -7,7 +7,8 @@ Plumage
 
 Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET, using C# ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java.  
 
-##Python example
+##Examples
+###Python example
 ````Python
 from Plumage import plumage
 t = plumage.TSDRReq()
@@ -18,19 +19,30 @@ if t.TSDRMapIsValid:
    print "Application filing date: ", t.TSDRMap["ApplicationDate"]
    print "Registration no: ", t.TSDRMap["RegistrationNumber"]
    print "Status: ", t.TSDRMap["MarkCurrentStatusExternalDescriptionText"]
-   print "Owner:", t.TSDRMap["ApplicantName"]
-   print "Owner address: ", t.TSDRMap["ApplicantCombinedAddress"]
+   # Owner info is in most recent (0th) entry in ApplicantList
+   current_owner_info = t.TSDRMap["ApplicantList"][0]
+   print "Owner:", current_owner_info["ApplicantName"]
+   print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
 ````
 
+###C# example
+C# example goes here
+
+###Visual Basic.net example
+Because Plumage is a .NET library, although coded in C#, it can be invoked from other .NET languages, *e.g.* Visual Basic.net:
+
+VB.net example goes here
+
+###Sample output
 In either case, this  will print:
 ````
-75181334
-MONTY PYTHON'S FLYING CIRCUS
-1996-10-15
-2564831
-Registration cancelled because registrant did not file an acceptable declaratio
-n under Section 8.  To view all documents in this file, click on the Trademark D
-ocument Retrieval link at the top of this page.
-Python (Monty) Pictures Ltd.
-Room 537/538, The Linen Hall//London//W1R 5TB/GB
+Application serial no:  75181334
+Trademark text:  MONTY PYTHON'S FLYING CIRCUS
+Application filing date:  1996-10-15-04:00
+Registration no:  2564831
+Status:  Registration cancelled because registrant did not file an acceptable de
+claration under Section 8.  To view all documents in this file, click on the Tra
+demark Document Retrieval link at the top of this page.
+Owner: Python (Monty) Pictures Ltd.
+Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 ````
