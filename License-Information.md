@@ -1,6 +1,10 @@
 Plumage is licensed under the [Apache Software License V2](http://www.apache.org/licenses/LICENSE-2.0.) (ASL V2) and the [Creative Commons Attribution-ShareAlike 3.0 License]( http://creativecommons.org/licenses/by-sa/3.0/) (CC BY-SA 3.0) as further set out in this section.
 
-All code, including but not limited to Python source (.py), C# (.cs), Java (.java), XSLT (.xsl) and XML (.xml) files, and any binaries derived therefrom, are licensed under the ASL V2.
+All code is licensed under the ASL V2.  For purposes of this paragraph, "code" includes but is not limited to:
+
+1. Any source code files, regardless of the programming language(s), used (*e.g.*, Python (.py), C# (.cs), Visual Basic (.vb), Java (.java), XSLT (.xsl) and/or XML (.xml));
+1. Any associated configuration files; and 
+1. Any binary files derived in whole or in part from one or more other code files.
 
 Documentation (Readme files, wiki pages, etc.) is licensed under the CC BY-SA 3.0.  Any code examples included in the documentation can also be taken under the ASL V2.
 
