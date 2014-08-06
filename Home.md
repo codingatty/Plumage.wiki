@@ -46,3 +46,9 @@ demark Document Retrieval link at the top of this page.
 Owner: Python (Monty) Pictures Ltd.
 Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 ````
+
+#Licenses
+*[ASL V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code)
+*[CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) (documentation)
+
+See the page [[License Information]] for license details.
