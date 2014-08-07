@@ -5,7 +5,7 @@ Plumage
 
 **Plumage** is a library to obtain trademark status information from the United States Patent & Trademark Office's (PTO) [Trademark Status & Document Retrieval](http://tsdr.uspto.gov/) (TSDR) system.  It fetches XML data from the PTO's TSDR website, parses it into a set of key/value pairs via XSLT, and converts the key/value pairs into a dictionary.
 
-Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET, using C# ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java.  
+Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET, using C# ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java to allow access on Android.  
 
 ##Examples
 ###Python example
@@ -62,7 +62,7 @@ Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 ````
 
 #Licenses
-*[ASL V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code)
-*[CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) (documentation)
+* [ASL V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code)
+* [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) (documentation)
 
 See the page [[License Information]] for license details.
