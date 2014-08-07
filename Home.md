@@ -9,7 +9,7 @@ Plumage is currently implemented in Python ([Plumage-py](https://github.com/codi
 
 ##Examples
 ###Python example
-````Python
+```Python
 from Plumage import plumage
 t = plumage.TSDRReq()
 t.getTSDRInfo("2564831", "r")   # get info on reg. no 2,564,831
@@ -20,13 +20,14 @@ if t.TSDRMapIsValid:
    print "Registration no: ", t.TSDRMap["RegistrationNumber"]
    print "Status: ", t.TSDRMap["MarkCurrentStatusExternalDescriptionText"]
    # Owner info is in most recent (0th) entry in ApplicantList
-   current_owner_info = t.TSDRMap["ApplicantList"][0]
+   applicant_list = t.TSDRMap["ApplicantList"]
+   current_owner_info = applicant_list[0]
    print "Owner:", current_owner_info["ApplicantName"]
    print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
-````
+```
 
 ###C# example
-````C#
+```C#
 Plumage.TSDRReq t = new Plumage.TSDRReq();
 t.getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
 if (t.TSDRMapIsValid){
@@ -40,12 +41,27 @@ if (t.TSDRMapIsValid){
     Dictionary<string, Object> current_owner_info = (Dictionary<string, Object>)applicant_list[0];
     Console.WriteLine("Owner: " + current_owner_info["ApplicantName"]);
     Console.WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
-````
+```
 
 ###Visual Basic.net example
 Because Plumage is a .NET library, although coded in C#, it can be invoked from other .NET languages, *e.g.* Visual Basic.net:
 
-VB.net example goes here
+```VB
+Dim t As Plumage.TSDRReq = New Plumage.TSDRReq
+t.getTSDRInfo("2564831", "r")   ' get info on reg. no 2,564,831
+If t.TSDRMapIsValid Then
+    Console.WriteLine("Application serial no: " + t.TSDRMap("ApplicationNumber"))
+    Console.WriteLine("Trademark text: " + t.TSDRMap("MarkVerbalElementText"))
+    Console.WriteLine("Application filing date: " + t.TSDRMap("ApplicationDate"))
+    Console.WriteLine("Registration no: " + t.TSDRMap("RegistrationNumber"))
+    Console.WriteLine("Status: " + t.TSDRMap("MarkCurrentStatusExternalDescriptionText"))
+    ' Owner info is in most recent (0th) entry in ApplicantList
+    Dim applicant_list As ArrayList = t.TSDRMap("ApplicantList")
+    Dim current_owner_info As Dictionary(Of String, Object) = applicant_list(0)
+    Console.WriteLine("Owner: " + current_owner_info("ApplicantName"))
+    Console.WriteLine("Owner address: " + current_owner_info("ApplicantCombinedAddress"))
+End If
+```
 
 ###Sample output
 In either case, this  will print:
