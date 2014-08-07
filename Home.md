@@ -26,7 +26,21 @@ if t.TSDRMapIsValid:
 ````
 
 ###C# example
-C# example goes here
+````C#
+Plumage.TSDRReq t = new Plumage.TSDRReq();
+t.getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
+if (t.TSDRMapIsValid){
+    Console.WriteLine("Application serial no: " + t.TSDRMap["ApplicationNumber"]);
+    Console.WriteLine("Trademark text: " + t.TSDRMap["MarkVerbalElementText"]);
+    Console.WriteLine("Application filing date: " + t.TSDRMap["ApplicationDate"]);
+    Console.WriteLine("Registration no: " + t.TSDRMap["RegistrationNumber"]);
+    Console.WriteLine("Status: " + t.TSDRMap["MarkCurrentStatusExternalDescriptionText"]);
+    // Owner info is in most recent (0th) entry in ApplicantList
+    ArrayList applicant_list = (ArrayList)t.TSDRMap["ApplicantList"];
+    Dictionary<string, Object> current_owner_info = (Dictionary<string, Object>)applicant_list[0];
+    Console.WriteLine("Owner: " + current_owner_info["ApplicantName"]);
+    Console.WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
+````
 
 ###Visual Basic.net example
 Because Plumage is a .NET library, although coded in C#, it can be invoked from other .NET languages, *e.g.* Visual Basic.net:
