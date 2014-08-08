@@ -62,7 +62,7 @@ End If
 ```
 ##C++ .NET 
 ```C++
-Plumage::TSDRReq ^ t =  gcnew Plumage::TSDRReq;
+Plumage::TSDRReq^ t =  gcnew Plumage::TSDRReq;
 t->getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
 if (t->TSDRMapIsValid){
     Console::WriteLine("Application serial no: " + t->TSDRMap["ApplicationNumber"]);
