@@ -12,4 +12,4 @@
 | ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
 |}
 
-<reflist/>
+<references/>
