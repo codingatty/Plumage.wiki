@@ -1,0 +1,15 @@
+{| class="wikitable"
+|-
+! Key
+! Description
+! Field name in XML files<ref>Only the lowest-level XML tag is shown.  Where ST66 and ST96 formats adopt different tag names, both are shown.</ref>
+! Field name on TSDR
+|-
+| ApplicationNumber || Application serial number || ApplicationNumber (ST66)<br>ApplicationNumberText (ST96) || US Serial Number
+|-
+| MarkVerbalElementText || Text of trademark || MarkVerbalElementText || Mark
+|-
+| ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
+|}
+
+<reflist/>
