@@ -14,9 +14,41 @@ Make points about:
 |-
 | ApplicationNumber || Application serial number || ApplicationNumber&nbsp;(ST66) ApplicationNumberText&nbsp;(ST96) || US Serial Number
 |-
+| ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
+|-
 | MarkVerbalElementText || Text of trademark || MarkVerbalElementText || Mark
 |-
-| ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
+| InternationalApplicationNumber || x || Y ||  z
+|-
+| PublicationDate	|| Publication date ||     || Publication Date
+|-
+| PublicationDateTruncated|| Publication date  (truncated) || || Publication Date
+|-
+| RegistrationNumber || Registration number || RegistrationNumber|| US Registration Number
+|-
+| RegistrationDate|| Registration date ||RegistrationDate || Registration Date
+|-
+| RegistrationDateTruncated|| Registration date (truncated) || RegistrationDate||Registration Date 
+|-
+| RegisterCategory	||  || ||
+|-
+| InternationalRegistrationNumber ||  ||  ||	
+|-
+| RenewalDate	||  ||  ||
+|-
+| RenewalDateTruncated	||  ||  ||
+|-
+| MarkVerbalElementText || Text of trademark || MarkVerbalElementText || Mark
+|-
+| MarkVerbalElementText	||  ||  ||
+|-
+| MarkCurrentStatusExternalDescriptionText	||  ||  ||
+|-
+| MarkCurrentStatusDate		||  ||  ||
+|-
+| MarkCurrentStatusDateTruncated	||  ||  ||
+
+
 |}
 
 ==Correspondent data==
