@@ -29,12 +29,12 @@ Make points about:
 
 
 # Office Data
-# Correspondent Data
+# Correspondent data
 # Recurring data
-##Applicant Info
-##Assignment Info
-##Mark Event Info
-#Diagnostic Metaata
+##Applicant information
+##Assignment information
+##Mark Event information
+#Diagnostic metadata
 
 
 
