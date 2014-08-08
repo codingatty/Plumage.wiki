@@ -1,14 +1,12 @@
 Plumage
 =======
-
-# Summary
-
 **Plumage** is a library to obtain trademark status information from the United States Patent & Trademark Office's (PTO) [Trademark Status & Document Retrieval](http://tsdr.uspto.gov/) (TSDR) system.  It fetches XML data from the PTO's TSDR website, parses it into a set of key/value pairs via XSLT, and converts the key/value pairs into a dictionary.
 
 Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET, using C# ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java to allow access on Android.  
 
-##Examples
-###Python example
+Plumage takes as input either a 7-digit registration number ("r") or an eight-digit application serial number ("s") and returns a dictionary of TSDR data associated with the specified TSDR entry.
+#Examples
+##Python 
 ```Python
 from Plumage import plumage
 t = plumage.TSDRReq()
@@ -25,8 +23,7 @@ if t.TSDRMapIsValid:
    print "Owner:", current_owner_info["ApplicantName"]
    print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
 ```
-
-###C# example
+##C# 
 ```C#
 Plumage.TSDRReq t = new Plumage.TSDRReq();
 t.getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
@@ -43,9 +40,9 @@ if (t.TSDRMapIsValid){
     Console.WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
 ```
 
-###Visual Basic.net example
-Because Plumage is a .NET library, although coded in C#, it can be invoked from other .NET languages, *e.g.* Visual Basic.net:
+Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
 
+##Visual Basic .NET 
 ```VB
 Dim t As Plumage.TSDRReq = New Plumage.TSDRReq
 t.getTSDRInfo("2564831", "r")   ' get info on reg. no 2,564,831
@@ -62,9 +59,25 @@ If t.TSDRMapIsValid Then
     Console.WriteLine("Owner address: " + current_owner_info("ApplicantCombinedAddress"))
 End If
 ```
-
-###Sample output
-In either case, this  will print:
+##C++ .NET 
+```C++
+Plumage::TSDRReq ^ t =  gcnew Plumage::TSDRReq;
+t->getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
+if (t->TSDRMapIsValid){
+    Console::WriteLine("Application serial no: " + t->TSDRMap["ApplicationNumber"]);
+    Console::WriteLine("Trademark text: " + t->TSDRMap["MarkVerbalElementText"]);
+    Console::WriteLine("Application filing date: " + t->TSDRMap["ApplicationDate"]);
+    Console::WriteLine("Registration no: " + t->TSDRMap["RegistrationNumber"]);
+    Console::WriteLine("Status: " + t->TSDRMap["MarkCurrentStatusExternalDescriptionText"]);
+    // Owner info is in most recent (0th) entry in ApplicantList
+    ArrayList^ applicant_list = (ArrayList^)(t->TSDRMap["ApplicantList"]);
+    Dictionary<String^, Object^>^ current_owner_info = (Dictionary<String^, Object^>^)applicant_list[0];
+    Console::WriteLine("Owner: " + current_owner_info["ApplicantName"]);
+    Console::WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
+};
+```
+##Sample output
+In any case, the above examples will print the following information on U.S. trademark reg. no. 256,4831 (application serial number 75/181,334).
 ````
 Application serial no:  75181334
 Trademark text:  MONTY PYTHON'S FLYING CIRCUS
@@ -76,6 +89,7 @@ demark Document Retrieval link at the top of this page.
 Owner: Python (Monty) Pictures Ltd.
 Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 ````
+The same data would have been displayed if, instead of requesting TSDR data by **registration number** 2,564,831 (i.e., `getTSDRInfo("2564831", "r")`), the request had been by the corresponding **application serial number** 75/181,334: `getTSDRInfo("75181334", "s")`.
 
 #Licenses
 * [ASL V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code)
