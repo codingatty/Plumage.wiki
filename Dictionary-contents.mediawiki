@@ -1,3 +1,10 @@
+==Introduction==
+Make points about:
+* dates
+* St66/ST96 differences
+* Default usually ST66 fields (ZIP, used most often)
+* Explanations in columns
+==Basic Data==
 {| class="wikitable"
 |-
 ! Key
@@ -11,5 +18,13 @@
 |-
 | ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
 |}
+
+==Correspondent data==
+==Recurring data==
+===Applicant information===
+===Assignment information===
+===Mark Event information===
+==Diagnostic metadata==
+
 
 <references/>
