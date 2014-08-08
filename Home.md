@@ -2,9 +2,9 @@ Plumage
 =======
 **Plumage** is a library to obtain trademark status information from the United States Patent & Trademark Office's (PTO) [Trademark Status & Document Retrieval](http://tsdr.uspto.gov/) (TSDR) system.  It fetches XML data from the PTO's TSDR website, parses it into a set of key/value pairs via XSLT, and converts the key/value pairs into a dictionary.
 
-Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET, using C# ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java to allow access on Android.  
+Plumage is currently implemented in Python ([Plumage-py](https://github.com/codingatty/Plumage-py)), using lxml (a prerequisite) for XSLT; and in .NET (C#), ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java to allow access on Android.  
 
-Plumage takes as input either a 7-digit registration number ("r") or an eight-digit application serial number ("s") and returns a dictionary of TSDR data associated with the specified TSDR entry.
+Plumage takes as input either a 7-digit registration number ("r") or an 8-digit application serial number ("s") and returns a dictionary of TSDR data associated with the specified TSDR entry.
 #Examples
 ##Python 
 ```Python
