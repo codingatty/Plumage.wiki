@@ -23,6 +23,11 @@ if t.TSDRMapIsValid:
    current_owner_info = applicant_list[0]
    print "Owner:", current_owner_info["ApplicantName"]
    print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
+   # Get most recent event: 0th entry in event list
+   event_list = t.TSDRMap["MarkEventList"]
+   most_recent_event = event_list[0]
+   print "Most recent event: ", most_recent_event["MarkEventDescription"]
+   print "Event date: ", most_recent_event["MarkEventDate"]
 ```
 ##C# 
 ```C#
@@ -39,6 +44,11 @@ if (t.TSDRMapIsValid){
     Dictionary<string, Object> current_owner_info = (Dictionary<string, Object>)applicant_list[0];
     Console.WriteLine("Owner: " + current_owner_info["ApplicantName"]);
     Console.WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
+    // Get most recent event: 0th entry in event list
+    ArrayList event_list = (ArrayList)t.TSDRMap["MarkEventList"];
+    Dictionary<string, Object> most_recent_event = (Dictionary<string, Object>)event_list[0];
+    Console.WriteLine("Most recent event: " + most_recent_event["MarkEventDescription"]);
+    Console.WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
 ```
 
 Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
@@ -58,6 +68,11 @@ If t.TSDRMapIsValid Then
     Dim current_owner_info As Dictionary(Of String, Object) = applicant_list(0)
     Console.WriteLine("Owner: " + current_owner_info("ApplicantName"))
     Console.WriteLine("Owner address: " + current_owner_info("ApplicantCombinedAddress"))
+    ' Get most recent event: 0th entry in event list
+    Dim event_list As ArrayList = t.TSDRMap("MarkEventList")
+    Dim most_recent_event As Dictionary(Of String, Object) = event_list(0)
+    Console.WriteLine("Most recent event: " + most_recent_event("MarkEventDescription"))
+    Console.WriteLine("Event date: " + most_recent_event("MarkEventDate"))
 End If
 ```
 ##C++ .NET 
@@ -75,10 +90,15 @@ if (t->TSDRMapIsValid){
     Dictionary<String^, Object^>^ current_owner_info = (Dictionary<String^, Object^>^)applicant_list[0];
     Console::WriteLine("Owner: " + current_owner_info["ApplicantName"]);
     Console::WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
+    // Get most recent event: 0th entry in event list
+    ArrayList^ event_list = (ArrayList^)(t->TSDRMap["MarkEventList"]);
+    Dictionary<String^, Object^>^ most_recent_event = (Dictionary<String^, Object^>^)event_list[0];
+    Console::WriteLine("Most recent event: " + most_recent_event["MarkEventDescription"]);
+    Console::WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
 };
 ```
 ##Sample output
-In any case, the above examples will print the following information on U.S. trademark reg. no. 256,4831 (application serial number 75/181,334).
+In any case, the above examples will print the following information (as of August 2014) on U.S. trademark reg. no. 256,4831 (application serial number 75/181,334).
 ````
 Application serial no:  75181334
 Trademark text:  MONTY PYTHON'S FLYING CIRCUS
@@ -89,6 +109,8 @@ claration under Section 8.  To view all documents in this file, click on the Tra
 demark Document Retrieval link at the top of this page.
 Owner: Python (Monty) Pictures Ltd.
 Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
+Most recent event:  CANCELLED SEC. 8 (6-YR)
+Event date:  2009-02-07-05:00
 ````
 The same data would have been displayed if, instead of requesting TSDR data by **registration number** 2,564,831 (i.e., `getTSDRInfo("2564831", "r")`), the request had been by the corresponding **application serial number** 75/181,334: `getTSDRInfo("75181334", "s")`.
 
