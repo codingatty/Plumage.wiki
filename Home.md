@@ -17,7 +17,6 @@ if t.TSDRMapIsValid:
    print "Trademark text: ", t.TSDRMap["MarkVerbalElementText"]
    print "Application filing date: ", t.TSDRMap["ApplicationDate"]
    print "Registration no: ", t.TSDRMap["RegistrationNumber"]
-   print "Status: ", t.TSDRMap["MarkCurrentStatusExternalDescriptionText"]
    # Owner info is in most recent (0th) entry in ApplicantList
    applicant_list = t.TSDRMap["ApplicantList"]
    current_owner_info = applicant_list[0]
@@ -38,7 +37,6 @@ if (t.TSDRMapIsValid){
     Console.WriteLine("Trademark text: " + t.TSDRMap["MarkVerbalElementText"]);
     Console.WriteLine("Application filing date: " + t.TSDRMap["ApplicationDate"]);
     Console.WriteLine("Registration no: " + t.TSDRMap["RegistrationNumber"]);
-    Console.WriteLine("Status: " + t.TSDRMap["MarkCurrentStatusExternalDescriptionText"]);
     // Owner info is in most recent (0th) entry in ApplicantList
     ArrayList applicant_list = (ArrayList)t.TSDRMap["ApplicantList"];
     Dictionary<string, Object> current_owner_info = (Dictionary<string, Object>)applicant_list[0];
@@ -62,7 +60,6 @@ If t.TSDRMapIsValid Then
     Console.WriteLine("Trademark text: " + t.TSDRMap("MarkVerbalElementText"))
     Console.WriteLine("Application filing date: " + t.TSDRMap("ApplicationDate"))
     Console.WriteLine("Registration no: " + t.TSDRMap("RegistrationNumber"))
-    Console.WriteLine("Status: " + t.TSDRMap("MarkCurrentStatusExternalDescriptionText"))
     ' Owner info is in most recent (0th) entry in ApplicantList
     Dim applicant_list As ArrayList = t.TSDRMap("ApplicantList")
     Dim current_owner_info As Dictionary(Of String, Object) = applicant_list(0)
@@ -84,7 +81,6 @@ if (t->TSDRMapIsValid){
     Console::WriteLine("Trademark text: " + t->TSDRMap["MarkVerbalElementText"]);
     Console::WriteLine("Application filing date: " + t->TSDRMap["ApplicationDate"]);
     Console::WriteLine("Registration no: " + t->TSDRMap["RegistrationNumber"]);
-    Console::WriteLine("Status: " + t->TSDRMap["MarkCurrentStatusExternalDescriptionText"]);
     // Owner info is in most recent (0th) entry in ApplicantList
     ArrayList^ applicant_list = (ArrayList^)(t->TSDRMap["ApplicantList"]);
     Dictionary<String^, Object^>^ current_owner_info = (Dictionary<String^, Object^>^)applicant_list[0];
@@ -104,9 +100,6 @@ Application serial no:  75181334
 Trademark text:  MONTY PYTHON'S FLYING CIRCUS
 Application filing date:  1996-10-15-04:00
 Registration no:  2564831
-Status:  Registration cancelled because registrant did not file an acceptable de
-claration under Section 8.  To view all documents in this file, click on the Tra
-demark Document Retrieval link at the top of this page.
 Owner: Python (Monty) Pictures Ltd.
 Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 Most recent event:  CANCELLED SEC. 8 (6-YR)
