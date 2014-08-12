@@ -47,6 +47,7 @@ if (t.TSDRMapIsValid){
     Dictionary<string, Object> most_recent_event = (Dictionary<string, Object>)event_list[0];
     Console.WriteLine("Most recent event: " + most_recent_event["MarkEventDescription"]);
     Console.WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
+}
 ```
 
 Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
