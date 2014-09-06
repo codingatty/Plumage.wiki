@@ -1,3 +1,16 @@
+These examples illustrate basic use of Plumage to retrieve status information on a trademark application.  The example calls `getTSDRInfo` to get TSDR information on application number 75/181,334.  The boolean flag  ``TSDRMapIsValid`` can be queried to ensure that the TSDR call completed successfully.  
+
+`TSDRMap` is a mapping of the TSDR data returned.  In Plumage-py it is implemented as a dictionary.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, Object>`.   `TSDRMap` keys typically correspond to the attribute names XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  Values are either strings for non-recurring data (such as  application number, registration date, etc.); and lists for recurring (or potentially recurring) data (such as events in the application prosecution history, ownership at various stages of prosecution, or assignments of the application).
+
+In both Plumage-py non-recurring data is represented as the type ``string``. In Plumage-dotnet, its is also ``string``, but stored as ``Object`` (because TSDRMap values may be either strings of non-recurring data or lists of  recurring data).
+
+In Plumage-py, recurring data is represented as a list.  Each entry in the list is a dictionary whose keys and data are each strings.  In Plumage-dotnet, recurring data is represented as type ``ArrayList``.  Each entry in the ``ArrayList`` is of type ``Dictionary<string, Object>``, whose keys and data are each ``string``s.
+
+Entries for recurring and non-recurring data can be distinguished by key name. All keys for recurring data end in "List" (e.g., ``MarkEventList``, ``ApplicantList``, ``AssignmentList``). No keys for non-recurring data end in "List".
+
+The examples below illustrates the extraction and display of both non-recurring a recurring data.  They display several pieces of non-recurring data (such as the application and registration numbers and dates).  for recurring data, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
+
+A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
 
 #Python 
 ```Python
@@ -98,6 +111,7 @@ Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 Most recent event:  CANCELLED SEC. 8 (6-YR)
 Event date:  2009-02-07-05:00
 ````
+#Querying by registration number
 In this case, the application has matured to registration, and therefore has a ''registration number'' (2,564,831) in addition to its ''application serial number'' (75/181,334).  So in this case, the same date would have been displayed if the `getTSDRInfo` call had requested data for registration no. 2,564,831 instead of for application serial no. 75/181,334.
 
 Python:
@@ -117,5 +131,21 @@ C++ .NET:
 t->getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
 ```
 Note the second parameter has changed from "s" (indicating a serial number) to "r" (indicating a registration number).
-
-A single `TSDRReq` object may be re
+#Multiple queries
+A single `TSDRReq` object may be reused to successively query TSDR, as shown in the following example (Python), which displays the text of five trademarks, fetched by application number.
+```Python
+t = fritz.TSDRReq()
+application_numbers = ["76535603", "75854426", "86142154", "78790815", "75533975"] 
+for application_number in application_numbers:
+    result = t.getTSDRInfo(application_number, "s")
+    print t.TSDRMap["MarkVerbalElementText"]
+```
+This displays:
+````
+NO BUDDY
+ESPEX
+ZA
+SPANISH
+INQUISITION
+````
+If making a large number of TSDR queries, please insert a short pause between queries, to avoid hammering the TSDR server.   The PTO [advises](https://tsdr.uspto.gov/faqview): "In order to maintain general availability of USPTO information and services provided on the Internet, any activity or operation by a third party that has the potential to cause a denial or diminution (decrease) of services to other customers, whether generated automatically or manually, will result in the Office denying or limiting access to the Office Internet resources to that third party."
