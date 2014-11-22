@@ -1,8 +1,8 @@
 # Requirements
 ## Plumage-py
-Plumage-py requires Python 2.  It was coded using Python 2.7.5; however, earlier or later releases of Python 2 may also work.  
+Plumage-py requires Python 2.  It was coded using Python 2.7.5; however, earlier or later releases of Python 2 will probably also work.  
 
-Plumage-py uses the `lxml` XML parser, which must be installed prior to using Plumage-py.  Plumage was developed and tested with lxml V3.2.3.  `lxml` is available at http://lxml.de/.   Although the lxml web site includes instructions for building lxml from source, most Windows users will prefer to use the unofficial Windows binaries at http://www.lfd.uci.edu/~gohlke/pythonlibs/#lxml . 
+For XML support, Plumage-py uses the `lxml` Python module, which must be installed prior to using Plumage-py.  Plumage was developed and tested with lxml V3.2.3, although I expect that most earlier releases (any release supporting XSLT) will also work.  `lxml` is available at http://lxml.de/.   Although the lxml web site includes instructions for building from source, most Windows users will prefer to use the unofficial Windows binaries at http://www.lfd.uci.edu/~gohlke/pythonlibs/#lxml . 
 
 ## Plumage-dotnet
 Plumage-dotnet requires the the Microsoft .NET Framework 4.5.3 or later.  4.5.3 was the first release of the .NET framework to support the ZIP file format in which the PTO delivers its TSDR data.  The current release of the .NET framework is available at http://www.microsoft.com/net .
@@ -57,7 +57,7 @@ To install Plumage-dotnet:
 
 2. Add the files `TSDRReq.cs`, `ST66.xsl` and `ST96.xsl`.
 
-3. In Visual Studio, open `TSDRReq.cs` and add the files `ST66.xsl` and `ST96.xsl` as resources.  Save.
+3. In Visual Studio, open `TSDRReq.cs` and add the files `ST66.xsl` and `ST96.xsl` as resources; save.
 
 4. Compile.
 
