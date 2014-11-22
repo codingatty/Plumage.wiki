@@ -63,4 +63,4 @@ To install Plumage-dotnet:
 
 Use the resulting DLL as you would any other.
 
-_Note: I may add a zip file with a precompiled DLL for convenience; but given that this code is only usedul to other programmers, I'm wondering if that's worth doing._
+_Note: I may add a zip file with a precompiled DLL for convenience; but given that this code is only useful to other programmers, I'm wondering if that's worth doing._
