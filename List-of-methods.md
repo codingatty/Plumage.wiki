@@ -53,13 +53,20 @@ Generally, `getXMLData` is used instead of this method.
 `t.getCSVData()`
 Transform the XML TSDR data in `t.XMLData` into a list of name-value pairs.  `getCSVData' ordinarily will determine the XML format (ST66 or ST96) and use the appropriate transform supplied as part of Plumage.  However, if an XSLT transform was set with `setXSLT`, that transform will be used, overriding the supplied transforms.
 
-Either `getTDSRDataFromPTO` or `getTDSRDataFromFile` must be successfully invoked before using this method (generally indirectly via `getTDSRData`).
+Either `getXMLDataFromPTO` or `getXMLDataFromFile` must be successfully invoked before using this method (generally indirectly via `getXMLData`).
 
 Members set:  
 * `t.CSVData`
 * `t.CSVDataIsValid`
 
 ##`getTSDRMap`
+`t.getTSDRMap()`
+Refactor key/data pairs in `t.CSVData` into dictionary `t.TSDRMap`.  
+
+See [[Data members]] for detail on the structure of `t.TSDRMap`, and [[TSDRMap contents]] for a list of its elements.
+
+`getCSVData` must be successfully invoked before using this method.
+
 ##`reset`
 ##`setXSLT`
 ##`unsetXSLT`
