@@ -1,12 +1,12 @@
-In addition to the 'TSDRMap' field described above. Plumage by default provides the following members in the 'TSDRReq' object.  Some of these fields may not be set if departing from the use described at [[Basic examples]], particularly if not obtaining data in ZIP format, or if not invoking all three stages (the 'getXMLData', 'getCSVData' and 'getTSDRMap' method).  If invoking the stages individually, see the documentation for those methods in the section [[Plumage methods]] for information on which stages set which fields.
+Plumage by default provides the following members in the `TSDRReq` object, the most useful of which is `TSDRMap` as used in [[Basic examples]].  Some of these fields may not be set if departing from the use described at [[Basic examples]], particularly if not obtaining data in ZIP format, or if not invoking all three stages (the `getXMLData`, `getCSVData` and `getTSDRMap` method).  If invoking the stages individually, see the documentation for those methods in the section [[List of methods]] for information on which stages set which fields.
 
 ##`XMLData`
 
-The `XMLData` field is a string containing the XML data retrieved from TSDR (directly or as encapsulated in a ZIP file).
+The `XMLData` field is a string containing the XML data retrieved from TSDR (directly or as encapsulated in a ZIP file).  It is the initial data obtained from the PTO.
 
 ##`CSVData`
 
-The `CSVData` field is a string containing the key/value pairs as comma-separated values.  The string consists of a series of lines, each consisting of a key and its corresponding value.  The key is an alphanumeric string, and the value is a string surrounded by double-quotes.  The key and value are separated by a comma, with no spaces on the line, other than within the quote marks.  Some examples:
+The `CSVData` field is a string containing the key/value pairs as comma-separated values, derived from `XMLData`.  The string consists of a series of lines, each consisting of a key and its corresponding value.  The key is an alphanumeric string, and the value is a string surrounded by double-quotes.  The key and value are separated by a comma, with no spaces on the line, other than within the quote marks.  Some examples:
 
 ```CSV
 RegistrationNumber,"2564831"
