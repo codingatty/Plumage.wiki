@@ -16,17 +16,27 @@ In the following examples, it is assumed that `t` is a `TSDRReq` object.  The ph
 
 ##`getTSDRInfo`
 `t.getTSDRInfo`(_identifier_[, _tmtype_])
-
 Obtain TSDR information for the identifier _identifier_ (string), which is interpreted depending on the value for _tmtype_ (string).  
 
 If _tmtype_ is "s", _identifier_ must be an 8-digit application serial number.  If _tmtype_ is "r", _identifier_ must be an 7-digit registration number.  
 
 If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a local file.  This form is normally used only for testing.
 
-`getTSDRInfo` is the standard way of using Plumage, and is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRMap` methods.  You may wish to call the methods individually, for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  It may also be done if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  In this case be aware that additional errors may result; see [[Errors and exceptions]].
-
+`getTSDRInfo` is the standard way of using Plumage, and is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRMap` methods.  It sets each of the members listed in the descriptions for those methods.  You may wish to call the methods individually, for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  It may also be done if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  In this case be aware that additional errors may result; see [[Errors and exceptions]].
 
 ##`getXMLData`
+`t.getXMLData`(_identifier_[, _tmtype_])
+Obtain raw TSDR data for the identifier _identifier_ (string), which is interpreted depending on the value for _tmtype_ (string).  The data fetched includes at least the XML data `t.XMLData`.  If the data obtained is in ZIP format, 
+
+            self.XMLData
+            self.ZipData (optional)
+            self.ImageThumb (optional)
+            self.ImageFull (optional)
+            self.CSVData
+            self.TSDRMap
+
+
+
 ##`getXMLDataFromFile`
 ##`getXMLDataFromPTO`
 ##`getCSVData`
