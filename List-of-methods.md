@@ -1,3 +1,4 @@
+##`TSDRReq`
 To use Plumage, first create a `TSDRReq` object as follows.
 
 Python:
@@ -11,6 +12,7 @@ Plumage.TSDRReq t = new Plumage.TSDRReq();
 
 The resulting `TSDRReq` object can then be used to specify what data is to be obtained from the PTO an to cause it to be obtained.  In the following examples, it is assumed that `t` is a `TSDRReq` object.
 
+##`getTSDRInfo`
 `t.getTSDRInfo`(_identifier_[, _tmtype_])  
 Obtain TSDR information for the identifier _identifier_ (string), which is interpreted depending on the value for _tmtype_ (string).  
 
