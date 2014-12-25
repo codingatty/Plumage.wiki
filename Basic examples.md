@@ -149,3 +149,13 @@ SPANISH
 INQUISITION
 ````
 If making a large number of TSDR queries, please insert a short pause between queries, to avoid hammering the TSDR server.   The PTO [advises](https://tsdr.uspto.gov/faqview): "In order to maintain general availability of USPTO information and services provided on the Internet, any activity or operation by a third party that has the potential to cause a denial or diminution (decrease) of services to other customers, whether generated automatically or manually, will result in the Office denying or limiting access to the Office Internet resources to that third party."
+
+#Additional features
+
+For simply accessing TSDR status information, the use described above is all that is generally required.  However, Plumage provides additional information and options. These include:
+
+* access to other TSDR data, such as images;
+* invoking Plumage in stages, to obtain intermediate data, i.e., the raw XML or the CSV-parsed data, and potentially modifying them before they are processed in later stages;
+* obtaining data in ST.66 or ST.96 XML format, rather than the default ZIP file; 
+* overriding the XSLT to obtain different data or additional to accommodate potential future changes made by the USPTO; and 
+* obtaining data from a local file rather than from the USPTO.
