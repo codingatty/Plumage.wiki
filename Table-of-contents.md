@@ -2,7 +2,7 @@
 1. [[Introduction]]
 1. [[Requirements and installation]]
 1. [[Basic examples]]
-1. [[Additional data]]
+1. [[Data members]]
 1. [[List of methods]]
 1. [[Errors and exceptions]]
 1. [[TSDRMap contents]]
