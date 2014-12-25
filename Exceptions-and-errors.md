@@ -1,3 +1,4 @@
+#Error information
 Plumage provides two members that provide information about any error conditions detected during processing, `ErrorCode` and `ErrorInfo`.   
 
 `ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program. The `ErrorCode` string begins with either "Fetch", CSV" or "Map", indicating whether the error occurred during the XML fetch stage (the `getXMLData` method), the CSV-generation stage (the `getCSVData` method), or the map-generation stage (the `getTSDRMap` method).  It may have the following values:
@@ -15,4 +16,12 @@ Plumage provides two members that provide information about any error conditions
 
 The only error occurring in ordinary use is "Fetch-404", which may or may not be an error, depending on the caller's use case.  The other error codes should be encountered only if you are calling the individual stages separately, or have overridden the XSL (or the PTO modifies the format of the data it provides).
 
+#Exceptions
+Plumage does not generate any user-specified exceptions.  It will generate an exception under the following conditions:
+* Requesting data from the PTO in an unsupported format (i.e., anything other than "ST66", "ST96" or "ZIP"). 
+* Requesting data from the PTO for an unsupported record type (i.e., anything other than "r" indicating a registration number or an "s" indicating an application serial number). 
+* Requesting data from the PTO indicating an invalid value for the indicated type (i.e., anything other than a 7-digit number as a registration number or an 8-digit number for an application serial number).
+* any condition resulting in any of the "CSV-ShortCSV", "CSV-InvalidKeyValuePair", "CSV-InvalidKey", "CSV-InvalidValue", or "CSV-UnknownError" `ErrorCode`s.  
+
+In each of these cases, Plumage-py raises a `ValueError` exception and  Plumage-dotnet throws `System.ArgumentException`.
 
