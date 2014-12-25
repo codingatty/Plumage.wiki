@@ -30,17 +30,35 @@ Obtain raw TSDR data for the identifier _identifier_ (string), which is interpre
 
 If _tmtype_ is "s", _identifier_ must be an 8-digit application serial number.  If _tmtype_ is "r", _identifier_ must be an 7-digit registration number.  If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a local file.  This form is normally used only for testing.
 
+`getXMLData` calls either `getXMLDataFromPTO` or `getXMLDataFromFile` to actually obtain data.
+
 Members set:  
 * `t.XMLData`
+* `t.XMLDataIsValid`
 * `t.ZipData` (optional)
 * `self.ImageThumb` (optional)
 * `self.ImageFull` (optional)
 
-
-
 ##`getXMLDataFromFile`
+`t.getXMLDataFromFile`(_filename_)  
+Obtain raw TSDR data from the local file whose path name is _filename_ (string).  `getXMLDataFromFile` sets the same members as `getXMLData`. Generally, `getXMLData` is used instead of this method, which is provided primarily for testing.
+
 ##`getXMLDataFromPTO`
+`t.getXMLDataFromPTO`(_identifier_, _tmtype_)  
+Obtain raw TSDR data from PTO for the identifier _identifier_ (string), which is interpreted depending on the value for _tmtype_ (string).  _tmptype_ mutst be either "r" or "s"; _identifier_ indicates the number of the record to be retrieved from the PTO.  See `getXMLData` for details on input parameters.  `getXMLDataFromPTO` sets the same members as `getXMLData`.
+
+Generally, `getXMLData` is used instead of this method. 
+
 ##`getCSVData`
+`t.getCSVData()`
+Transform the XML TSDR data in `t.XMLData` into a list of name-value pairs.  `getCSVData' ordinarily will determine the XML format (ST66 or ST96) and use the appropriate transform supplied as part of Plumage.  However, if an XSLT transform was set with `setXSLT`, that transform will be used, overriding the supplied transforms.
+
+Either `getTDSRDataFromPTO` or `getTDSRDataFromFile` must be successfully invoked before using this method (generally indirectly via `getTDSRData`).
+
+Members set:  
+* `t.CSVData`
+* `t.CSVDataIsValid`
+
 ##`getTSDRMap`
 ##`reset`
 ##`setXSLT`
