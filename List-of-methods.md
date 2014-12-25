@@ -101,4 +101,4 @@ Return the XSLT transform template to the default (Plumage-supplied), resetting 
 
 ##`reset`
 `t.reset`()  
-Resets the TSDRReq object to an initial state.  Equivalent to `unsetXMLData`, `unsetPTOFormat` and `unsetXSLT`.
+Resets the `TSDRReq` object `t` to an initial state.  Equivalent to `unsetXMLData`, `unsetPTOFormat` and `unsetXSLT`.
