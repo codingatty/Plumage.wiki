@@ -52,7 +52,7 @@ The `ImageThumb` member contains binary data for a thumbnail image of the mark, 
 The `ImageFull` member contains binary data for a larger image of the mark, if provided by PTO. This field corresponds to the ZIP file member `markImage.jpg`.  Despite the `.jpg` suffix, this has been found to be a PNG-format file.
 
 ##Data validity flags (`XMLDataIsValid`, `CSVDataIsValid`, `TSDRMapIsValid`)
-A set of boolean members are provided to indicate whether the corresponding data member contains valid data.  The fields  `XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`  respectively indicate whether the members `XMLData`, `CSVDataIsValid`, and `TSDRMap` contain usable data.
+A set of boolean members are provided to indicate whether the corresponding data member contains valid data.  The fields  `XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`  respectively indicate whether the members `XMLData`, `CSVData`, and `TSDRMap` contain usable data.
 
 
 ##Error information (`ErrorCode`, `ErrorInfo`)
