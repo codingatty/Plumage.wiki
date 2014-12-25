@@ -1,11 +1,9 @@
 Plumage by default provides the following members in the `TSDRReq` object, the most useful of which is `TSDRMap` as used in [[Basic examples]].  Some of these fields may not be set if departing from the use described at [[Basic examples]], particularly if not obtaining data in ZIP format, or if not invoking all three stages (the `getXMLData`, `getCSVData` and `getTSDRMap` method).  If invoking the stages individually, see the documentation for those methods in the section [[List of methods]] for information on which stages set which fields.
 
 ##`XMLData`
-
 The `XMLData` field is a string containing the XML data retrieved from TSDR (directly or as encapsulated in a ZIP file).  It is the initial data obtained from the PTO.
 
 ##`CSVData`
-
 The `CSVData` field is a string containing the key/value pairs as comma-separated values, derived from `XMLData`.  The string consists of a series of lines, each consisting of a key and its corresponding value.  The key is an alphanumeric string, and the value is a string surrounded by double-quotes.  The key and value are separated by a comma, with no spaces on the line, other than within the quote marks.  Some examples:
 
 ```CSV
@@ -28,3 +26,15 @@ EndRepeatedField,"MarkEvent"
 ```
 
 The format of this data is intended to allow it to be loaded into most programs that accept comma-separated-value data, e.g. Apache OpenOffice and Microsoft Excel.  However, certain data may not be correctly parseable (for example, if a double-quote mark is included in a trademark or an applicant's name). 
+
+##`TSDRMap`
+`TSDRMap` is a mapping of the TSDR data provided by the PTO, derived from `XMLData`.  `TSDRMap` keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  Values are either strings, for non-recurring data (such as  application number, registration date, etc.); or lists, for recurring (or potentially recurring) data (such as events in the application prosecution history, ownership at various stages of prosecution, or assignments of the application).
+
+In Plumage-py, `TSDRMap` is implemented as a dictionary.  Non-recurring data is represented as a ``string``.  Recurring data is represented as a Python ``list``.  Each entry in the list is a dictionary whose keys and data are each strings. 
+
+In Plumage-dotnet (C#), `TSDRMap`  is implemented as type `Dictionary<string, Object>`.  Non-recurring data is
+a  ``string``, but stored as ``Object`` (because TSDRMap values may be either strings of non-recurring data or lists of recurring data).   Recurring data is represented as type ``ArrayList``.  Each entry in the ``ArrayList`` is of type ``Dictionary<string, Object>``, whose keys and data are each ``string``s.
+
+Entries for recurring and non-recurring data can be distinguished by key name. All keys for recurring data end in the characters "List" (e.g., ``MarkEventList``, ``ApplicantList``, ``AssignmentList``). No keys for non-recurring data end in "List".
+
+A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
