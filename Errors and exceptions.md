@@ -1,11 +1,11 @@
 #Error information
 Plumage provides two members that provide information about any error conditions detected during processing, `ErrorCode` and `ErrorInfo`.   
 
-`ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program. The `ErrorCode` string begins with either "Fetch", CSV" or "Map", indicating whether the error occurred during the XML fetch stage (the `getXMLData` method), the CSV-generation stage (the `getCSVData` method), or the map-generation stage (the `getTSDRMap` method).  It may have the following values:
+`ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program. The `ErrorCode` string begins with either "Fetch", "CSV" or "Map", indicating whether the error occurred during the XML fetch stage (the `getXMLData` method), the CSV-generation stage (the `getCSVData` method), or the map-generation stage (the `getTSDRMap` method).  It may have the following values:
 
 "Fetch-404": the requested registration or serial number was not found on TSDR.  
 "CSV-NoValidXML": The key-value pair generation step (`getCSVData`) was called but there was no valid XML to process.  
-"CSV-ShortCSV": Key-value pairs parse to less than two pairs; usually indicates faulty XSLT.  
+"CSV-ShortCSV": Key-value pairs parse to fewer than two pairs; usually indicates faulty XSLT.  
 "CSV-InvalidKeyValuePair": An invalid key-value line was found in the CSVData; missing comma between the key and value.  
 "CSV-InvalidKey": An invalid key (non-alphanumeric) was found in the CSVData.  
 "CSV-InvalidValue": An invalid value (not quote-enclosed) was found in CSVData.  
@@ -21,10 +21,10 @@ Plumage does not generate any user-specified exceptions.  It will generate an ex
 * Requesting data from the PTO in an unsupported format (i.e., anything other than "ST66", "ST96" or "ZIP"). 
 * Requesting data from the PTO for an unsupported record type (i.e., anything other than "r" indicating a registration number or an "s" indicating an application serial number). 
 * Requesting data from the PTO indicating an invalid value for the indicated type (i.e., anything other than a 7-digit number as a registration number or an 8-digit number for an application serial number).
-* any condition resulting in any of the "CSV-ShortCSV", "CSV-InvalidKeyValuePair", "CSV-InvalidKey", "CSV-InvalidValue", or "CSV-UnknownError" `ErrorCode`s.  
+* any condition resulting in any of the "CSV-ShortCSV", "CSV-InvalidKeyValuePair", "CSV-InvalidKey", "CSV-InvalidValue", or "CSV-UnknownError"  error codes.  
 
 In each of these cases, Plumage-py raises a `ValueError` exception and  Plumage-dotnet throws `System.ArgumentException`.
 
-Note that `ErrorCode` values "Fetch-404", "CSV-NoValidXML", "Map-NoValidCSV" do not generate exceptions.
+Note that the error codes "Fetch-404", "CSV-NoValidXML", "Map-NoValidCSV" do _not_ generate exceptions.  "Fetch-404" may be a normal condition; "CSV-NoValidXML" and "Map-NoValidCSV" conditions respectively set `CSVDataIsValid` and `TSDRMapIsValid` to `false`, allowing other fields to be inspected and used if appropriate.
 
-Plumage does not trap any error-indicating exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program. 
+Plumage does not trap any error-indicating exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection or the unavailability of the PTO's TSDR system, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program. 
