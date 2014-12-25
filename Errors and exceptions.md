@@ -4,17 +4,17 @@ Plumage provides two members that provide information about any error conditions
 `ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program. The `ErrorCode` string begins with either "Fetch", CSV" or "Map", indicating whether the error occurred during the XML fetch stage (the `getXMLData` method), the CSV-generation stage (the `getCSVData` method), or the map-generation stage (the `getTSDRMap` method).  It may have the following values:
 
 "Fetch-404": the requested registration or serial number was not found on TSDR.  
-"CSV-NoValidXML": The key-value pair generation step was called but there was no valid XML to process.  
+"CSV-NoValidXML": The key-value pair generation step (`getCSVData`) was called but there was no valid XML to process.  
 "CSV-ShortCSV": Key-value pairs parse to less than two pairs; usually indicates faulty XSLT.  
 "CSV-InvalidKeyValuePair": An invalid key-value line was found in the CSVData; missing comma between the key and value.  
 "CSV-InvalidKey": An invalid key (non-alphanumeric) was found in the CSVData.  
 "CSV-InvalidValue": An invalid value (not quote-enclosed) was found in CSVData.  
 "CSV-UnknownError": An unknown error occurred generating CSVData.  
-"Map-NoValidCSV": The map generation step was called but there was no valid CSV data to process.
+"Map-NoValidCSV": The map generation step (`getTSDRMap`) was called but there was no valid CSV data to process.
 
-`ErrorInfo` is a longer string containing a human-readable description of the error.
+`ErrorInfo` is a longer string containing a human-readable description of the error.  It provides text that can be displayed to a user or logged.
 
-The only error occurring in ordinary use is "Fetch-404", which may or may not be an error, depending on the caller's use case.  The other error codes should be encountered only if you are calling the individual stages separately, or have overridden the XSL (or the PTO modifies the format of the data it provides).
+The only `ErrorCode` value occurring in ordinary use is "Fetch-404", which may or may not be an error, depending on the caller's use case (i.e., it may be perfectly normal to check the PTO for a serial or registration number that is of a valid format but that does not exist).  The other error codes should be encountered only if you are calling the individual stages separately, or have overridden the XSL (or the PTO modifies the format of the data it provides).
 
 #Exceptions
 Plumage does not generate any user-specified exceptions.  It will generate an exception under the following conditions:
@@ -24,5 +24,7 @@ Plumage does not generate any user-specified exceptions.  It will generate an ex
 * any condition resulting in any of the "CSV-ShortCSV", "CSV-InvalidKeyValuePair", "CSV-InvalidKey", "CSV-InvalidValue", or "CSV-UnknownError" `ErrorCode`s.  
 
 In each of these cases, Plumage-py raises a `ValueError` exception and  Plumage-dotnet throws `System.ArgumentException`.
+
+Note that `ErrorCode` values "Fetch-404", "CSV-NoValidXML", "Map-NoValidCSV" do not generate exceptions.
 
 Plumage does not trap any error-indicating exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program. 
