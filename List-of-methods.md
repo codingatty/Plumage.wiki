@@ -67,11 +67,21 @@ See [[Data members]] for detail on the structure of `t.TSDRMap`, and [[TSDRMap c
 
 `getCSVData` must be successfully invoked before using this method.
 
+##`resetXMLData`
+`t.resetXMLData()`
+Clear t.XMLData and all other data obtained via `getXMLData`, and invoke `resetCSVData` (and indirectly, `resetTSDRMap`) to clear data derived from `t.XMLData`.
+
+##`resetCSVData`
+`t.resetCSVData()`
+Clear `t.CSVData` and invoke `resetTSDRMap` to clear data derived from `t.CSVData`.
+
+##`resetTSDRMap`
+`t.resetTSDRMap()`
+Clear `t.TSDRMap`.
+
+
 ##`reset`
 ##`setXSLT`
 ##`unsetXSLT`
 ##`setPTOFormat`
 ##`unsetPTOFormat`
-##`resetXMLData`
-##`resetCSVData`
-##`resetTSDRMap`
