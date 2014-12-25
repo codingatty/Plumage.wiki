@@ -25,3 +25,4 @@ Plumage does not generate any user-specified exceptions.  It will generate an ex
 
 In each of these cases, Plumage-py raises a `ValueError` exception and  Plumage-dotnet throws `System.ArgumentException`.
 
+Plumage does not trap any error-indicating exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program. 
