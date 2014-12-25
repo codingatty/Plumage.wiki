@@ -39,17 +39,23 @@ Entries for recurring and non-recurring data can be distinguished by key name. A
 
 A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
 
-#`ZipData`
+##`ZipData`
 The `ZipData` field is a binary string containing the zip file retrieved from the PTO.   If written to a local file (e.g. "foo.zip"), the resulting file can be used like any standard ZIP file.
 
-This field is set only if data was requested from TSDR in ZIP format (the default); otherwise it is set to `None` (PLumage-py) or `null` (Plumage-dotnet).
+This field is set only if data was requested from TSDR in ZIP format (the default); otherwise it is set to `None` (Plumage-py) or `null` (Plumage-dotnet).
 
-#Image data fields (`ImageThumb` and `ImageFull`)
-Two members provide image data provided by TSDR.  These fields are set only if data was requested from TSDR in ZIP format (the default), and the ZIP data includes the applicable image data; otherwise they are set to `None` (PLumage-py) or `null` (Plumage-dotnet).
+##Image data fields (`ImageThumb`, `ImageFull`)
+Two members provide image data provided by TSDR.  These fields are set only if data was requested from TSDR in ZIP format (the default), and the ZIP data includes the applicable image data; otherwise they are set to `None` (Plumage-py) or `null` (Plumage-dotnet).
 
 The `ImageThumb` member contains binary data for a thumbnail image of the mark, if provided by PTO. This field corresponds to the ZIP file member `markThumbnailImage.jpg`, a JPEG file.
 
 The `ImageFull` member contains binary data for a larger image of the mark, if provided by PTO. This field corresponds to the ZIP file member `markImage.jpg`.  Despite the `.jpg` suffix, this has been found to be a PNG-format file.
 
-#Data validity flags (`XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`)
-A set of boolean members are provided to indicate whether the corresponding data member contains valid data.  The fields  `XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`  respectively indicate whether the fields XMLData, CSVDataIsValid, and TSDRMap contain usable data.
+##Data validity flags (`XMLDataIsValid`, `CSVDataIsValid`, `TSDRMapIsValid`)
+A set of boolean members are provided to indicate whether the corresponding data member contains valid data.  The fields  `XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`  respectively indicate whether the members `XMLData`, `CSVDataIsValid`, and `TSDRMap` contain usable data.
+
+
+##Error information (`ErrorCode`, `ErrorInfo`)
+Two members provide information about any error conditions detected during processing.   `ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program.  `ErrorInfo` is a longer string containing a human-readable description of the error.
+
+`ErrorCode` and `ErrorInfo` are more fully discussed in [[Exceptions and errors]].
