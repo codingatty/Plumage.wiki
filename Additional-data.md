@@ -58,4 +58,4 @@ A set of boolean members are provided to indicate whether the corresponding data
 ##Error information (`ErrorCode`, `ErrorInfo`)
 Two members provide information about any error conditions detected during processing.   `ErrorCode` is a short string containing a code indicating cause of error.  It is intended to be interrogated by the invoking program.  `ErrorInfo` is a longer string containing a human-readable description of the error.
 
-`ErrorCode` and `ErrorInfo` are more fully discussed in [[Exceptions and errors]].
+`ErrorCode` and `ErrorInfo` are more fully discussed in [[Errors and exceptions]].
