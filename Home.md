@@ -7,7 +7,7 @@ Plumage takes as input either a registration number or an application serial num
 Plumage is currently implemented as a Python module ([Plumage-py](https://github.com/codingatty/Plumage-py)); and as a .NET (C#) DLL, ([Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)).  I plan to additionally implement it in Java to allow access on Android.  
 
 Plumage provides the following data:
-* Status information: dozens of individual data items about the status of the registration application, including application and registration numbers and dates; applicant and representative contact information, historical data on all events recorded in the application; and history of any recorded assignments.  For a complete list of data provided, see [[Dictionary contents]].
+* Status information: dozens of individual data items about the status of the registration application, including application and registration numbers and dates; applicant and representative contact information, historical data on all events recorded in the application; and history of any recorded assignments.  For a complete list of data provided, see [[TSDRMap contents]].
 * Image data: full-size and thumbnail images of the trademark.
 * XML data: the full XML data provided by the USPTO, if you application needs to process the XML beyond the data supplied by Plumage.
 * ZIP file: all data provided by the USPTO.
