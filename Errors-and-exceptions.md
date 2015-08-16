@@ -17,14 +17,21 @@ Plumage provides two members that provide information about any error conditions
 The only `ErrorCode` value occurring in ordinary use is "Fetch-404", which may or may not be an error, depending on the caller's use case (i.e., it may be perfectly normal to check the PTO for a serial or registration number that is of a valid format but that does not exist).  The other error codes should be encountered only if you are calling the individual stages separately, or have overridden the XSL (or the PTO modifies the format of the data it provides).
 
 #Exceptions
-Plumage does not generate any user-specified exceptions.  It will generate an exception under the following conditions:
+Plumage does not define or generate any user-specified exceptions.  It will generate an appropriate system-defined exception under the following conditions:
 * Requesting data from the PTO in an unsupported format (i.e., anything other than "ST66", "ST96" or "ZIP"). 
 * Requesting data from the PTO for an unsupported record type (i.e., anything other than "r" indicating a registration number or an "s" indicating an application serial number). 
 * Requesting data from the PTO indicating an invalid value for the indicated type (i.e., anything other than a 7-digit number as a registration number or an 8-digit number for an application serial number).
 * any condition resulting in any of the "CSV-ShortCSV", "CSV-InvalidKeyValuePair", "CSV-InvalidKey", "CSV-InvalidValue", or "CSV-UnknownError"  error codes.  
 
-In each of these cases, Plumage-py raises a `ValueError` exception and  Plumage-dotnet throws `System.ArgumentException`.
+In each of these cases:
+* Plumage-py raises a `ValueError` exception; and 
+* Plumage-dotnet throws `System.ArgumentException`.
 
 Note that the error codes "Fetch-404", "CSV-NoValidXML", "Map-NoValidCSV" do _not_ generate exceptions.  "Fetch-404" may be a normal condition; "CSV-NoValidXML" and "Map-NoValidCSV" conditions respectively set `CSVDataIsValid` and `TSDRMapIsValid` to `false`, allowing other fields to be inspected and used if appropriate.
 
-Plumage does not trap any error-indicating exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection or the unavailability of the PTO's TSDR system, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program. 
+Plumage does not trap and handle any errors or exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection or the unavailability of the PTO's TSDR system, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program.  
+
+For example, if TSDR is down and returns a 503 (Service Unavailable) error:
+* Plumage-py will encounter a `urllib2.HTTPError` exception with a reason "Service Temporarily Unavailable".
+* Plumage-dotnet will encounter a `System.Net.WebException` exception with a reason "The remote server returned an error: (503) Server Unavailable".
+In either case, Plumage will not handle the exception.  The calling program is expected to handle the exception or, if unable to handle, terminate.  In short, for most errors encountered by factors external to Plumage, Plumage presents the error back to the caller.
