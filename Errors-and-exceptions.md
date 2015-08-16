@@ -31,7 +31,7 @@ Note that the error codes "Fetch-404", "CSV-NoValidXML", "Map-NoValidCSV" do _no
 
 Plumage does not trap and handle any errors or exceptions that occur in the course of execution, instead allowing such exceptions to propagate to the invoking program.  For example, if a call fails due to the lack of an Internet connection or the unavailability of the PTO's TSDR system, or an error (other than 404) being returned by the PTO, the exception is reflected back to the calling program.  
 
-For example, if TSDR is down and returns a 503 (Service Unavailable) error:
+For example, if TSDR is down for maintenance (if you were using the [TSDR web site](http://tsdr.uspto.gov/)  directly, you'd get the error "The system was unable to perform your search") and returns a 503 (Service Unavailable) error:
 * Plumage-py will encounter a `urllib2.HTTPError` exception with a reason "Service Temporarily Unavailable".
 * Plumage-dotnet will encounter a `System.Net.WebException` exception with a reason "The remote server returned an error: (503) Server Unavailable".
 
