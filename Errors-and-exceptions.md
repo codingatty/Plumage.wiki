@@ -34,4 +34,5 @@ Plumage does not trap and handle any errors or exceptions that occur in the cour
 For example, if TSDR is down and returns a 503 (Service Unavailable) error:
 * Plumage-py will encounter a `urllib2.HTTPError` exception with a reason "Service Temporarily Unavailable".
 * Plumage-dotnet will encounter a `System.Net.WebException` exception with a reason "The remote server returned an error: (503) Server Unavailable".
+
 In either case, Plumage will not handle the exception.  The calling program is expected to handle the exception or, if unable to handle, terminate.  In short, for most errors encountered by factors external to Plumage, Plumage presents the error back to the caller.
