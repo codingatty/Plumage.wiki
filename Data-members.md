@@ -51,6 +51,8 @@ The `ImageThumb` member contains binary data for a thumbnail image of the mark, 
 
 The `ImageFull` member contains binary data for a larger image of the mark, if provided by PTO. This field corresponds to the ZIP file member `markImage.jpg`.  Despite the `.jpg` suffix, this has been found to be a PNG-format file.
 
+_Note (2015-09-01): I have recently discovered that ZIP files provided by TSDR no longer include valid image files.  Specifically, `markImage.jpg` is no longer included in the file, and `markThumbnailImage.jpg` is now an empty (zero-length) file.  Plumage will faithfully provide the zero-length thumbnail file to the user.  Callers should confirm that the image member (either `ImageThumb` or `ImageFull`) is both present and non-zero length before using it.  I have reported the issue to the PTO's TSDR team._
+
 ##Data validity flags (`XMLDataIsValid`, `CSVDataIsValid`, `TSDRMapIsValid`)
 A set of boolean members are provided to indicate whether the corresponding data member contains valid data.  The fields  `XMLDataIsValid`, `CSVDataIsValid`, and `TSDRMapIsValid`  respectively indicate whether the members `XMLData`, `CSVData`, and `TSDRMap` contain usable data.
 
