@@ -1,4 +1,9 @@
 This is a list of the keys reported by Plumage, and their meaning.  
+
+**_Note: this page is very, very much under construction._**
+
+(I hate how Github wiki does tables. This topic calls out for table treatment, but it's practically impossible to do this effectively on github wiki, so I'm still wrestling with the best way of presenting this.)
+
 ##### Table of Contents  
 [Basic data](#Basic data)  
  
