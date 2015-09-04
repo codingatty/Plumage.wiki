@@ -30,7 +30,7 @@ I looked into this, and determined that there's no dependable way to track an ap
 * Ser. no. [78/367,492](http://tsdr.uspto.gov/#caseNumber=78367492&caseType=SERIAL_NO&searchType=statusSearch), reg. no. 3,121,530; and
 * Ser. no. [78/367,495](http://tsdr.uspto.gov/#caseNumber=78367495&caseType=SERIAL_NO&searchType=statusSearch), reg. no. 3,064,376.
 
-All of these applications and registrations are equally representative of IR no. 0836006 and each has an equal claim to being _the_ application/registration represented by it.  But each has a completely different set of TSDR status data.  As a design decision, I decided that, rather than select one application over all the rest, I would simply not support search by IR number at this time.  I figure the typical user wishing to track a particular application will enter the IR number into TSDR directly to get the application number, which could then be used with Plumage.
+All of these applications and registrations are equally representative of IR no. 0836006 and each has an equal claim to being _the_ application/registration represented by it.  But each has a completely different set of TSDR status data.  As a design decision, I decided that, rather than select one application over all the rest, I would simply not support retrieval by IR number at this time.  I figure the typical user wishing to track a particular application will enter the IR number into TSDR directly to get the application number, which could then be used with Plumage.
 
 I considered, and am still considering, adding a "helper method" that would provide an IR-based API.  I could allow Plumage to accept an IR number, and return a list of application numbers, and the calling program could then interrogate each of those applications.  In the interest of producing a working API, though, I decided to shelve that for now, and maybe add it as an additional feature in the future.  If his is something that interests you, please let me know.
 
@@ -48,7 +48,7 @@ As with IR numbers, I could always add a helper app that could return a list of 
 <a name="04"/>
 ##4. Why Python?  Why C#?  Why not [insert language here]?
 
-From the start, I wanted Plumage something that would be usable by a future version of Feathers.  Feathers is written in VisualBasic.  VisualBasic has been supplanted by VisualBasic .NET, and I figured that any update of Feathers to support TSDR would likely be in that language.  Because of the .NET architecture, any .NET language could be used (see [[Basic examples]] to see examples in C#, VisualBasic and C++), and I simply like C# the best.  It feels like Java without Java's warts to me.
+From the start, I wanted Plumage to be something that would be usable by a future version of Feathers.  Feathers is written in VisualBasic.  VisualBasic has been supplanted by VisualBasic .NET, and I figured that any update of Feathers to support TSDR would likely be in that language.  Because of the .NET architecture, any .NET language could be used (see [[Basic examples]] to see examples in C#, VisualBasic and C++), and I simply like C# the best.  It feels like Java without Java's warts to me.
 
 My primary language is Python, so it was natural for me to prototype in it, and rather than discard it, I decided to keep it.  In fact, when I use Plumage myself, the Python implementation is the one I use.
 
