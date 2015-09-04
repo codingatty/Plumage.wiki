@@ -13,7 +13,7 @@
 ##1. Why "Plumage"?
 The [Oppedahl Patent Law Firm](http://www.oppedahl.com/) makes available for free a wonderful tool, called "[Feathers](http://www.oppedahl.com/feathers/)", for tracking trademark data through the PTO's former [Trademark Application and Registration Retrieval](http://www.uspto.gov/trademarks/notices/old_TARR.jsp) (TARR) site.  (Get it?  TARR and Feathers?)  The PTO has retired TARR itself in favor of the new [Trademark Status and Document Retrieval](https://tsdr.uspto.gov/) (TSDR) system that Plumage accesses.  
 
-For now, the PTO continues to maintain the TARR interface itself to access TSDR (primarily, I think, because so many of its clients depend on Feathers), but its days are probably numbered.  I wrote Plumage in order to facilitate porting Feathers to use TSDR.  The name "Plumage" is an homage to Feathers, with Carl Oppedahl's blessing.  
+For now, the PTO continues to maintain the TARR interface (but only the interface, not TARR itself) as a front-end to access TSDR (primarily, I think, because so many of the PTO's clients depend on Feathers), but its days are probably numbered.  I wrote Plumage in order to facilitate updating Feathers to use TSDR.  The name "Plumage" is an homage to Feathers, with Carl Oppedahl's blessing.  
 
 My friend Paul gets credit for suggesting the name.
 
