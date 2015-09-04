@@ -15,3 +15,5 @@
 [[TSDRMap contents]]
 <br>
 [[License information]]
+<br>
+[[FAQ]]
