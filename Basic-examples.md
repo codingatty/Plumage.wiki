@@ -134,7 +134,7 @@ Note the second parameter has changed from "s" (indicating a serial number) to "
 #Multiple queries
 A single `TSDRReq` object may be reused to successively query TSDR, as shown in the following example (Python), which displays the text of five trademarks, fetched by application number.
 ```Python
-t = fritz.TSDRReq()
+t = plumage.TSDRReq()
 application_numbers = ["76535603", "75854426", "86142154", "78790815", "75533975"] 
 for application_number in application_numbers:
     result = t.getTSDRInfo(application_number, "s")
