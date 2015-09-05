@@ -7,7 +7,9 @@
 <br>
 [4. Why Python?  Why C#?  Why not [insert language here]?](#04)
 <br>
-[5. Plumage is great!  Can I make a donation to show my gratitude?](#05)
+[5. Why XSLT?](#05)
+<br>
+[6. Plumage is great!  Can I make a donation to show my gratitude?](#06)
 
 <a name="01"/>
 ##1. Why "Plumage"?
@@ -61,7 +63,20 @@ As far as "Why not [insert language here]?" goes, the primary reason is usually 
 * **Any Apple-only languages**.  I don't have any Apple devices, so I'm not able to code and test for IOS or any other Apple operating systems.  Nothing against Apple, if I had one I'd probably give it a try, but I don't.
 
 <a name="05"/>
-##5. Plumage is great!  Can I make a donation to show my gratitude?
+##5. Why XSLT?
+
+Plumage works by applying an XSLT transform to the PTO-supplied XML file, converting it to a simple comma-separated value (CSV) format, which is then converted to a native data format appropriate to the language implementation.  So why use XSLT?  Why not go directly against the XML?  There are several reasons I opted to implement it this way.
+
+First, it increases portability.  The XML extract logic is entirely done by XSLT, which will be identical regardless of the language used.  This makes it a lot easier to roll another implementation in a new language. In most of my development, I didn't use any programming language at all, I just used [MSXSL](https://www.microsoft.com/en-us/download/details.aspx?id=21714) to run the XSLT transforms against the XML files.
+
+Second, it adds flexibility and agility.  If I decide to  add a new field, modifying the XSLT to add the field will be pretty straightforward.  Furthermore, once that's done, each Plumage implementation will have the new capability.  If the PTO starts using ST.96 instead of ST.66, the XSLT already understands both formats.  If the PTO adds additional data in the XML, it will be relatively easy to modify the XSLT to extract it, with no new logic in the actual code.
+
+Finally, it's customizable.  If there is a field you want out of the XML that I didn't think to extract, you can create your own XSLT file, maybe a tweak of one of the files supplied with Plumage, and add the necessary lines to extract it.  Because Plumage allows user-specified XSLT to override the default transforms supplied, there is no requirement for Plumage itself to be updated if you need additional fields.  The actual code logic in Plumage is completely agnostic of the field names and values in the XML files; that knowledge is all in the XSLT files.  XSLT converts the XML to a key-pair CSV, and the program logic transforms the CSV to a native format, without any knowledge of the data in the XML file.  If I were not using XSLT, adding support for a new field would entail writing new code to extract that field.
+
+The only downsides to using XSLT are: 1) in Python, you need to install lxml, because Python 2.x does not have native XSLT support; and 2) XLST syntax is a little bit arcane, if you're not used to it.
+
+<a name="06"/>
+##6. Plumage is great!  Can I make a donation to show my gratitude?
 
 Short answer: no, but thank you.
 
