@@ -22,7 +22,11 @@ If _tmtype_ is "s", _identifier_ must be an 8-digit application serial number.  
 
 If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a local file.  This form is normally used only for testing.
 
-`getTSDRInfo` is the standard way of using Plumage, and is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRMap` methods.  It sets each of the members listed in the descriptions for those methods.  You may wish to call the methods individually, for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  It may also be done if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  In this case be aware that additional errors may result; see [[Errors and exceptions]].
+`getTSDRInfo` is the standard way of using Plumage, and will nearly always be the only method you will need to call after creating the `TSDRReq` object.
+
+`getTSDRInfo` is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRMap` methods.  It sets each of the members listed in the descriptions for those methods.  If you have some unusual processing requirements, you may wish to call the methods individually; for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  You may also want to use the individual methods if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  
+
+If you are using Plumage other than through `getTSDRInfo`, be aware that additional errors may result; see [[Errors and exceptions]].
 
 ##`getXMLData`
 `t.getXMLData`(_identifier_[, _tmtype_])  
