@@ -112,7 +112,7 @@ Most recent event:  CANCELLED SEC. 8 (6-YR)
 Event date:  2009-02-07-05:00
 ````
 #Querying by registration number
-In this case, the application has matured to registration, and therefore has a ''registration number'' (2,564,831) in addition to its ''application serial number'' (75/181,334).  So in this case, the same date would have been displayed if the `getTSDRInfo` call had requested data for registration no. 2,564,831 instead of for application serial no. 75/181,334.
+In the examples show above, the application has matured to registration, and therefore has a ''registration number'' (2,564,831) in addition to its ''application serial number'' (75/181,334).  So in this case, the same date would have been displayed if the `getTSDRInfo` call had requested data for registration no. 2,564,831 instead of for application serial no. 75/181,334.
 
 Python:
 ```Python
