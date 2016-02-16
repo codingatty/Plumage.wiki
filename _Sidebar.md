@@ -8,7 +8,7 @@
 <br>
 [[Data members]]
 <br>
-[[List of methods]]
+[[Methods]]
 <br>
 [[Errors and exceptions]]
 <br>
