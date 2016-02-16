@@ -160,4 +160,4 @@ For simply accessing TSDR status information, the use described above is all tha
 * overriding the XSLT to obtain different data or additional to accommodate potential future changes made by the USPTO; and 
 * obtaining data from a local file rather than from the USPTO.
 
-See [[Data members]] and [[List of methods]] for details.
+See [[Data members]] and [[Methods]] for details.
