@@ -159,3 +159,5 @@ For simply accessing TSDR status information, the use described above is all tha
 * obtaining data in ST.66 or ST.96 XML format, rather than the default ZIP file; 
 * overriding the XSLT to obtain different data or additional to accommodate potential future changes made by the USPTO; and 
 * obtaining data from a local file rather than from the USPTO.
+
+See [[Data members]] and [[List of methods]] for details.
