@@ -32,7 +32,7 @@ If you are using Plumage other than through `getTSDRInfo`, be aware that additio
 `t.getXMLData`(_identifier_[, _tmtype_])  
 Obtain raw TSDR data for the identifier _identifier_ (string), which is interpreted depending on the value of _tmtype_ (string).  The data obtained depends on the value set by the `setPTOFormat` method and includes at least the XML data, stored in `t.XMLData`.  If the data is in ZIP format, `t.ZipData` is set.  If the ZIP file contains image data, `t.ImageThumb` and `t.ImageFull` are set to that data; otherwise to `None/null`.
 
-If _tmtype_ is "s", _identifier_ must be an 8-digit application serial number.  If _tmtype_ is "r", _identifier_ must be an 7-digit registration number.  If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a local file.  This form is normally used only for testing.
+If _tmtype_ is "s", _identifier_ must be an 8-digit application serial number.  If _tmtype_ is "r", _identifier_ must be an 7-digit registration number.  Any value for _tmtype_ other than "s" or "r" raises an error.  If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a local file.  This form is normally used only for testing.
 
 `getXMLData` calls either `getXMLDataFromPTO` or `getXMLDataFromFile` to actually obtain data.
 
@@ -49,7 +49,7 @@ Obtain raw TSDR data from the local file whose path name is _filename_ (string).
 
 ##`getXMLDataFromPTO`
 `t.getXMLDataFromPTO`(_identifier_, _tmtype_)  
-Obtain raw TSDR data from PTO for the identifier _identifier_ (string), which is interpreted depending on the value of _tmtype_ (string).  _tmptype_ must be either "r" or "s"; _identifier_ indicates the number of the record to be retrieved from the PTO.  See `getXMLData` for details on input parameters.  `getXMLDataFromPTO` sets the same members as `getXMLData`.
+Obtain raw TSDR data from PTO for the identifier _identifier_ (string), which is interpreted depending on the value of _tmtype_ (string).  _tmtype_ must be either "r" or "s"; any other value raises an error.  _identifier_ indicates the number of the record to be retrieved from the PTO.  See `getXMLData` for details on input parameters.  `getXMLDataFromPTO` sets the same members as `getXMLData`.
 
 Generally, `getXMLData` is used instead of this method. 
 
@@ -95,9 +95,9 @@ Return the PTO format to default (ZIP), resetting any previous calls to `setPTOF
 
 ##`setXSLT`
 `t.setXSLT`(_template_)  
-Specify text of an XSLT transform template to be used to transform the PTO-supplied XML data into key-value pairs.   _template_ is a string of XSLT that performs the transform. If not set (default), Plumage will determine the appropriate template, supplied with PLumage, to transform the XML.
+Specify text of an XSLT transform template to be used to transform the PTO-supplied XML data into key-value pairs.   _template_ is a string of XSLT that performs the transform. If not set (default), Plumage will determine the appropriate template, supplied with Plumage, to transform the XML.
 
-`setXSLT` is intended to be used to extract additional or different fields from the XML than is extracted by the default transforms; or if the PTO changes XML data formats and the supplied transforms no longer work correctly.
+`setXSLT` is intended to allow you to write your own transforms to extract additional or different fields from the XML than is extracted by the default transforms.  It can also be used to substitute replacement transforms if the PTO changes XML data formats and the supplied transforms no longer work correctly.
 
 ##`unsetXSLT`
 `t.unsetXSLT`()  
