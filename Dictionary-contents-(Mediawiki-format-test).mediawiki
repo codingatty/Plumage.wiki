@@ -4,6 +4,18 @@ Make points about:
 * St66/ST96 differences
 * Default usually ST66 fields (ZIP, used most often)
 * Explanations in columns
+==Basic data (one at a time)==
+===ApplicationNumber===
+{|
+|-
+| Plumage Key || '''ApplicationNumber'''
+|-
+| Description || Application serial number
+|-
+| Field name (XML) || ApplicationNumber (ST66)<br>ApplicationNumberText (ST96)
+|-
+| Field label (TSDR) || US Serial Number
+|}
 ==Basic Data==
 {| class="wikitable"
 |-
