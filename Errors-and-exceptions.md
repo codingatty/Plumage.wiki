@@ -19,7 +19,7 @@ The only `ErrorCode` value occurring in ordinary use is `Fetch-404`, which may o
 
 #Exceptions
 Plumage does not define or generate any user-specified exceptions.  It will generate an appropriate system-defined exception under the following conditions:
-* Requesting data from the PTO in an unsupported format (i.e., anything other than "ST66", "ST96" or "ZIP"). 
+* Requesting data from the PTO in an unsupported format (i.e., anything other than "ST66", "ST96" or "zip"). 
 * Requesting data from the PTO for an unsupported record type (i.e., anything other than "r" indicating a registration number or an "s" indicating an application serial number). 
 * Requesting data from the PTO indicating an invalid value for the indicated type (i.e., anything other than a 7-digit number as a registration number or an 8-digit number for an application serial number).
 * any condition resulting in any of the `CSV-ShortCSV`, `CSV-InvalidKeyValuePair`, `CSV-InvalidKey`, `CSV-InvalidValue`, or `CSV-UnknownError`  error codes.  
