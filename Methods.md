@@ -85,13 +85,13 @@ Clear `t.TSDRMap`.
 
 ##`setPTOFormat`
 `t.setPTOFormat`(_format_)  
-Set the format of the data to be retrieved from the PTO via `getXMLDataFromPTO` according to string _format_.  Valid values for _format_ are "ST66" (for ST.66-format XML); "ST96" (for ST.96-format XML); and "ZIP" (for a ZIP file containing XML in PTO-determined format, as well as other data).  An invalid or omitted format will raise an exception; see [[Errors and exceptions]].  
+Set the format of the data to be retrieved from the PTO via `getXMLDataFromPTO` according to string _format_.  Valid values for _format_ are "ST66" (for ST.66-format XML); "ST96" (for ST.96-format XML); and "zip" (for a ZIP file containing XML in PTO-determined format, as well as other data).  An invalid or omitted format will raise an exception; see [[Errors and exceptions]].  
 
-If not set, ZIP will be used.
+If not set, "zip" will be used.
 
 ##`unsetPTOFormat`
 `t.unsetPTOFormat`()  
-Return the PTO format to default (ZIP), resetting any previous calls to `setPTOFormat`.
+Return the PTO format to default ("zip"), resetting any previous calls to `setPTOFormat`.
 
 ##`setXSLT`
 `t.setXSLT`(_template_)  
