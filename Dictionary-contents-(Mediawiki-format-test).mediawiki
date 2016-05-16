@@ -60,7 +60,7 @@ This section describes content where there is one unique value for a particular 
 ====ApplicationNumber====
 {|
 |-
-| Plumage Key || '''ApplicationNumber'''
+| Plumage Key || <code>ApplicationNumber</code>
 |-
 | Description || Application serial number
 |-
@@ -84,7 +84,7 @@ This section describes content where there is one unique value for a particular 
 ===ApplicationNumber===
 {|
 |-
-| Plumage Key || '''ApplicationNumber'''
+| Plumage Key || <code>ApplicationNumber</code>
 |-
 | Description || Application serial number
 |-
