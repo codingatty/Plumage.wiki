@@ -12,7 +12,5 @@ Certain sample and test files have been obtained from the United Stated Patent a
 
 I encourage anyone who uses this code in a project or product, or who modifies it or finds it useful in some other way, to please let me know.  This is merely a request, though, and *not* a condition of the license.
 
-This license statement covers the following github repositories that constitute Plumage:
-* [Plumage](https://github.com/codingatty/Plumagey)
-* [Plumage-py](https://github.com/codingatty/Plumage-py)
-* [Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet)
+This license statement covers the github repositories [Plumage](https://github.com/codingatty/Plumage), [Plumage-py](https://github.com/codingatty/Plumage-py) and [Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet);
+and the [Plumage wiki](https://github.com/codingatty/Plumage/wiki). 
