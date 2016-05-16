@@ -55,39 +55,6 @@ For each of the data items returned
 This section describes content where there is one unique value for a particular trademark application (such as the application number, for example). Data that is reported as a list (mark events, applicants and assignments) are set out under "Recurring entries" below). For convenience, the data is broken out by what type of information is provided.
 
 ===Basic Data===
-====MarkCurrentStatusDate====
-{|
-|-
-| Plumage Key || <code>MarkCurrentStatusDate</code>
-|-
-| Description ||  date of the current status of the trademark
-|-
-| Field name (XML) || MarkCurrentStatusDate
-|-
-| Field label (TSDR) || Status Date
-|}
-====MarkCurrentStatusDateTruncated====
-{|
-|-
-| Plumage Key || <code>MarkCurrentStatusDateTruncated</code>
-|-
-| Description ||  status date, truncated to date-only
-|-
-| Field name (XML) || derived from MarkCurrentStatusDate, above
-|-
-| Field label (TSDR) || Status Date
-|}
-====MarkCurrentStatusExternalDescriptionText====
-{|
-|-
-| Plumage Key || <code>MarkCurrentStatusExternalDescriptionText</code>
-|-
-| Description ||  long status description, human-readable
-|-
-| Field name (XML) || MarkCurrentStatusExternalDescriptionText
-|-
-| Field label (TSDR) || Status
-|}
 ====ApplicationNumber====
 {|
 |-
@@ -154,6 +121,39 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || Registration Date
 |}
+====MarkCurrentStatusDate====
+{|
+|-
+| Plumage Key || <code>MarkCurrentStatusDate</code>
+|-
+| Description ||  date of the current status of the trademark
+|-
+| Field name (XML) || MarkCurrentStatusDate
+|-
+| Field label (TSDR) || Status Date
+|}
+====MarkCurrentStatusDateTruncated====
+{|
+|-
+| Plumage Key || <code>MarkCurrentStatusDateTruncated</code>
+|-
+| Description ||  status date, truncated to date-only
+|-
+| Field name (XML) || derived from MarkCurrentStatusDate, above
+|-
+| Field label (TSDR) || Status Date
+|}
+====MarkCurrentStatusExternalDescriptionText====
+{|
+|-
+| Plumage Key || <code>MarkCurrentStatusExternalDescriptionText</code>
+|-
+| Description ||  long status description, human-readable
+|-
+| Field name (XML) || MarkCurrentStatusExternalDescriptionText
+|-
+| Field label (TSDR) || Status
+|}
 ====MarkVerbalElementText====
 {|
 |-
@@ -164,28 +164,6 @@ This section describes content where there is one unique value for a particular 
 | Field name (XML) || MarkVerbalElementText
 |-
 | Field label (TSDR) || Mark
-|}
-====InternationalApplicationNumber====
-{|
-|-
-| Plumage Key || <code>InternationalApplicationNumber</code>
-|-
-| Description ||  international application no., if any
-|-
-| Field name (XML) || ST.66: InternationalApplicationNumber<br>ST.96: ApplicationNumber/ApplicationNumberText (where the AssociationCategory is 'International application or registration')
-|-
-| Field label (TSDR) || International Application(s)/Registration(s) Based on this Property
-|}
-====InternationalRegistrationNumber====
-{|
-|-
-| Plumage Key || <code>InternationalRegistrationNumber</code>
-|-
-| Description ||  international registration no., if any
-|-
-| Field name (XML) || InternationalRegistrationNumber
-|-
-| Field label (TSDR) || International Registration Number
 |}
 ====PublicationDate====
 {|
@@ -243,6 +221,28 @@ This section describes content where there is one unique value for a particular 
 | Field name (XML) || derived from RenewalDate, above
 |-
 | Field label (TSDR) || Renewal Date (under "Maintenance Filings or Post Registration Information" section)
+|}
+====InternationalApplicationNumber====
+{|
+|-
+| Plumage Key || <code>InternationalApplicationNumber</code>
+|-
+| Description ||  international application no., if any
+|-
+| Field name (XML) || ST.66: InternationalApplicationNumber<br>ST.96: ApplicationNumber/ApplicationNumberText (where the AssociationCategory is 'International application or registration')
+|-
+| Field label (TSDR) || International Application(s)/Registration(s) Based on this Property
+|}
+====InternationalRegistrationNumber====
+{|
+|-
+| Plumage Key || <code>InternationalRegistrationNumber</code>
+|-
+| Description ||  international registration no., if any
+|-
+| Field name (XML) || InternationalRegistrationNumber
+|-
+| Field label (TSDR) || International Registration Number
 |}
 ==x==
 
