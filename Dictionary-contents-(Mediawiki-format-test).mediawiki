@@ -55,6 +55,28 @@ For each of the data items returned
 This section describes content where there is one unique value for a particular trademark application (such as the application number, for example). Data that is reported as a list (mark events, applicants and assignments) are set out under "Recurring entries" below). For convenience, the data is broken out by what type of information is provided.
 
 ===Basic Data===
+====MarkCurrentStatusDate====
+{|
+|-
+| Plumage Key || <code>MarkCurrentStatusDate</code>
+|-
+| Description ||  Date of the current status of the trademark
+|-
+| Field name (XML) || MarkCurrentStatusDate
+|-
+| Field label (TSDR) || Status Date
+|}
+====MarkCurrentStatusDateTruncated====
+{|
+|-
+| Plumage Key || <code>MarkCurrentStatusDateTruncated</code>
+|-
+| Description ||  Status date, truncated to date-only
+|-
+| Field name (XML) || derived from MarkCurrentStatusDate, above
+|-
+| Field label (TSDR) || Status Date
+|}
 ====ApplicationNumber====
 {|
 |-
@@ -119,7 +141,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || derived from RegistrationDate, above
 |-
-| Field label (TSDR) || Registration Date Date
+| Field label (TSDR) || Registration Date
 |}
 ==x==
 |-
