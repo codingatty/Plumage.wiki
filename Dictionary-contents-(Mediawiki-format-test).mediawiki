@@ -1,5 +1,81 @@
 ==Introduction==
-Make points about:
+===Basics===
+The <code>TSDRMap</code> is a dictionary containing a series of attributes of the requested trademark application or registration.  Most of the entries are simple strings. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
+
+Certain data occurs more than once, and so cannot be represented as a single string.  In these cases, the entry is a list, and each item in the list is itself a dictionary. For example, during the course of a trademark application it will have many events: the initial application, perhaps multiple office actions, publication, registration, renewals, etc. These are represented by a list of Mark Events. The <code>TSDRMap</code> entry with the key <code>MarkEventList</code> is a list of dictionaries, each one of which corresponds to a single Mark Event. For example, there will generally be an element in the list representing the initial application. That element will be represented by a dictionary; and in that dictionary, the entry with the key <code>MarkEventDescription</code> will be something like "NEW APPLICATION ENTERED IN TRAM" (The PTO's use of the acronym "TRAM" here refers to the PTO's Trademark Reporting and Monitoring system).
+
+Any entry that contains a list rather than a simple string is denoted by a key that ends in "List"; and no non-list entries have a key that ends in "List".
+
+The [[basic examples]] provide illustrations  in several languages (Python, C#, Visual Basic .NET and C++ .NET) of retrieving both types of data. They show retrieval of simple one-value strings such as the application serial number (<code>ApplicationNumber</code>), the text of the trademark (<code>MarkVerbalElementText</code>), the application filing date (<code>ApplicationDate</code>) and registration number (<code>RegistrationNumber</code>).  In Python:
+
+   print "Application serial no: ", t.TSDRMap["ApplicationNumber"]
+   print "Trademark text: ", t.TSDRMap["MarkVerbalElementText"]
+   print "Application filing date: ", t.TSDRMap["ApplicationDate"]
+   print "Registration no: ", t.TSDRMap["RegistrationNumber"]
+
+In addition, the examples show the retrieval of the most recent (0th) owner name (<code>ApplicantName</code>) and address (<code>ApplicantCombinedAddress</code>) from the applicant list (<code>ApplicantList</code>); and the date of the most recent (0th) prosecution event (<code>MarkEventDate</code>) and its description (<code>MarkEventDescription</code>) from the Mark Event list (<code>MarkEventList</code>). In Python:
+   # Owner info is in most recent (0th) entry in ApplicantList
+   applicant_list = t.TSDRMap["ApplicantList"]
+   current_owner_info = applicant_list[0]
+   print "Owner:", current_owner_info["ApplicantName"]
+   print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
+   # Get most recent event: 0th entry in event list
+   event_list = t.TSDRMap["MarkEventList"]
+   most_recent_event = event_list[0]
+   print "Most recent event: ", most_recent_event["MarkEventDescription"]
+   print "Event date: ", most_recent_event["MarkEventDate"]
+
+Currently, Plumage reports three types of list data:
+* <code>ApplicantList</code>: Information about applicant or owner at various stages of prosecution;
+* <code>MarkEventList</code>: Information about events at various stages of prosecution;
+* <code>AssignmentList</code>: Information about assignment or other transfers of ownership of the trademark or trademark application.
+
+===Data representation===
+In almost every case, data is returned in exactly the same format as provided by the PTO. For example, an application number is an eight-digit string such as "86799303", even though PTO documents may refer to it as "86/799,303" (meaning series 86, application serial no. 799,303). However, Plumage provides what I call "convenience values" that are derived from values provided by the PTO as a convenience to the programmer.  These are primarily used for dates and addresses. In addition, Plumage generates diagnostic data about the execution of Plumage itself for use in debugging (see "Diagnostic Data", below).
+====Dates====
+The PTO provides several dates in a format that includes a time of day, usually one that has no significance (almost always being "04:00" or "05:00"). For example, the application date may be provided in the form "2015-10-26-04:00", and the key <code>ApplicationDate</code> will have a value "2015-10-26-04:00". However, because most programs will want to ignore the superfluous "-04:00", the key <code>ApplicationDateTruncated</code> is also provided, having a value "2015-10-26". Most applications will probably want to use the <tt>Truncated</tt> form.
+====Addresses====
+The PTO reports address information as several discrete pieces of information. For instance, the address of the correpondent is reported as six separate items: two lines of address (<code>CorrespondentAddressLine01</code>, usually a street address, e.g., "1234&nbsp;Gladys Ave.", or a post office box; and <code>CorrespondentAddressLine02</code> usually blank, but potentially including floor or suite information); a city (<code>CorrespondentAddressCity</code>); a geographic region (<code>CorrespondentAddressGeoRegion</code>, usually a state or province); a postal code (<code>CorrespondentPostalCode</code>, generally a ZIP code); and a country (<code>CorrespondentCountryCode</code>). If a program wants to check to see if the address has changed, it needs to check six separate fields so see whether ''any'' of them have changed. 
+
+To simplify this, Plumage provides a "combined address" (e.g. <code>CorrespondentCombinedAddress</code>) that consists of all of these fields concatenated, separated by a '/'; for example: "1234&nbsp;Gladys Ave.//Lakewood/Ohio/44107-2510/US". A program monitoring for changes to the address can simply check the <code>CorrespondentCombinedAddress</code> field rather than each of its individual constituents. Note, though, that a program preparing letters or mailing labels will probably want to use the individual fields and construct the address from them.
+
+===Key names===
+In general, Plumage uses as its key names the same names used as XML tags in the data provided by the PTO. When different names are used by the PTO in ST.66 and ST.96 format, ST.66 is usually preferred. In some cases, for example, where the same names are used in the XML files for multiple purposes, the key names are qualified.
+
+==Using the tables==
+In the tables below, the following information is presented:
+* Plumage key name;
+* Short description of the data
+* One or more identifiers used in the PTO XML files;
+* The equivalent label as used by the PTO on [TSDR](http://tsdr.uspto.gov).
+* Notes, if applicable.
+
+For each of the data items returned
+==Non-recurring entries==
+This section describes content where there is one unique value for a particular trademark application (such as the application number, for example). Data that is reported as a list (mark events, applicants and assignments) are set out under "Recurring entries" below). For convenience, the data is broken out by what type of information is provided.
+
+
+
+===Basic Data===
+====ApplicationNumber====
+{|
+|-
+| Plumage Key || '''ApplicationNumber'''
+|-
+| Description || Application serial number
+|-
+| Field name (XML) || ApplicationNumber (ST66)<br>ApplicationNumberText (ST96)
+|-
+| Field label (TSDR) || US Serial Number
+|}
+===Office Data===
+===Correspondent Data===
+===Diagnostic Data===
+==Recurring entries==
+===Mark events===
+===Applicants===
+===Assignments===
+
 * dates
 * St66/ST96 differences
 * Default usually ST66 fields (ZIP, used most often)
