@@ -54,8 +54,6 @@ For each of the data items returned
 ==Non-recurring entries==
 This section describes content where there is one unique value for a particular trademark application (such as the application number, for example). Data that is reported as a list (mark events, applicants and assignments) are set out under "Recurring entries" below). For convenience, the data is broken out by what type of information is provided.
 
-
-
 ===Basic Data===
 ====ApplicationNumber====
 {|
@@ -68,41 +66,62 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || US Serial Number
 |}
-===Office Data===
-===Correspondent Data===
-===Diagnostic Data===
-==Recurring entries==
-===Mark events===
-===Applicants===
-===Assignments===
-
-* dates
-* St66/ST96 differences
-* Default usually ST66 fields (ZIP, used most often)
-* Explanations in columns
-==Basic data (one at a time)==
-===ApplicationNumber===
+====ApplicationDate====
 {|
 |-
-| Plumage Key || <code>ApplicationNumber</code>
+| Plumage Key || <code>ApplicationDate</code>
 |-
-| Description || Application serial number
+| Description ||  Application filing date
 |-
-| Field name (XML) || ApplicationNumber (ST66)<br>ApplicationNumberText (ST96)
+| Field name (XML) || ApplicationDate
 |-
-| Field label (TSDR) || US Serial Number
+| Field label (TSDR) || Application Filing Date
 |}
-==Basic Data==
-{| class="wikitable"
+====ApplicationDateTruncated====
+{|
 |-
-! Key
-! Description
-! Field name in XML files<ref>Only the lowest-level XML tag is shown.  Where ST66 and ST96 formats adopt different tag names, both are shown.</ref>
-! Field name on TSDR
+| Plumage Key || <code>ApplicationDateTruncated</code>
 |-
-| ApplicationNumber || Application serial number || ApplicationNumber&nbsp;(ST66) ApplicationNumberText&nbsp;(ST96) || US Serial Number
+| Description ||  Application filing date, truncated to date-only
 |-
-| ApplicationDate || Application filing date || ApplicationDate || Application Filing Date
+| Field name (XML) || derived from ApplicationDate, above
+|-
+| Field label (TSDR) || Application Filing Date
+|}
+====RegistrationNumber====
+{|
+|-
+| Plumage Key || <code>RegistrationNumber</code>
+|-
+| Description || Registration number
+|-
+| Field name (XML) || RegistrationNumber
+|-
+| Field label (TSDR) || US Registration Number
+|}
+====RegistrationDate====
+{|
+|-
+| Plumage Key || <code>RegistrationDate</code>
+|-
+| Description ||  Registration date
+|-
+| Field name (XML) || RegistrationDate
+|-
+| Field label (TSDR) || Registration Date
+|}
+====RegistrationDateTruncated====
+{|
+|-
+| Plumage Key || <code>RegistrationDateTruncated</code>
+|-
+| Description ||  Registration  date, truncated to date-only
+|-
+| Field name (XML) || derived from RegistrationDate, above
+|-
+| Field label (TSDR) || Registration Date Date
+|}
+==x==
 |-
 | MarkVerbalElementText || Text of trademark || MarkVerbalElementText || Mark
 |-
@@ -138,6 +157,18 @@ This section describes content where there is one unique value for a particular 
 
 
 |}
+===Office Data===
+===Correspondent Data===
+===Diagnostic Data===
+==Recurring entries==
+===Mark events===
+===Applicants===
+===Assignments===
+
+
+
+==XXXXBasic Data==
+
 
 ==Correspondent data==
 ==Recurring data==
