@@ -311,7 +311,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || TM Attorney (section "TM Staff and Location Information")
 |}
-====StaffName====
+====StaffOfficialTitle====
 {|
 |-
 | Plumage Key || <code>StaffOfficialTitle</code>
