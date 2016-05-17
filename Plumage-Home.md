@@ -1,4 +1,4 @@
-Plumage
+Summary
 =======
 **Plumage** is an open-source library to obtain trademark status and other information from the United States Patent & Trademark Office's (PTO) [Trademark Status & Document Retrieval](http://tsdr.uspto.gov/) (TSDR) system.  
 
