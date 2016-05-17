@@ -244,10 +244,88 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || International Registration Number
 |}
+===Office Data===
+====LawOfficeAssignedText====
+{|
+|-
+| Plumage Key || <code>LawOfficeAssignedText</code>
+|-
+| Description ||  office at the PTO to which the case is assigned
+|-
+| Field name (XML) || LawOfficeAssignedText
+|-
+| Field label (TSDR) || Law Office Assigned (section "TM Staff and Location Information")
+|}
+====CurrentLocationText====
+{|
+|-
+| Plumage Key || <code>CurrentLocationText</code>
+|-
+| Description ||  location of trademark file at PTO
+|-
+| Field name (XML) || CurrentLocationText
+|-
+| Field label (TSDR) || Current Location (section "TM Staff and Location Information")
+|}
+====CurrentLocationCode====
+{|
+|-
+| Plumage Key || <code>CurrentLocationCode</code>
+|-
+| Description ||  code corresponding to CurrentLocationText
+|-
+| Field name (XML) || CurrentLocationCode
+|-
+| Field label (TSDR) || N/A
+|}
+====CurrentLocationDate====
+{|
+|-
+| Plumage Key || <code>CurrentLocationDate</code>
+|-
+| Description ||  date in current location
+|-
+| Field name (XML) || CurrentLocationDate
+|-
+| Field label (TSDR) || Date in Location (section "TM Staff and Location Information")
+|}
+====CurrentLocationDateTruncated====
+{|
+|-
+| Plumage Key || <code>CurrentLocationDateTruncated</code>
+|-
+| Description ||  date in current location, truncated to date-only
+|-
+| Field name (XML) || derived from CurrentLocationDate, above
+|-
+| Field label (TSDR) || Date in Location (section "TM Staff and Location Information")
+|}
+====StaffName====
+{|
+|-
+| Plumage Key || <code>StaffName</code>
+|-
+| Description ||  name of individual, if any, at the PTO to whom the case is assigned; empty string otherwise
+|-
+| Field name (XML) || StaffName
+|-
+| Field label (TSDR) || TM Attorney (section "TM Staff and Location Information")
+|}
+====StaffName====
+{|
+|-
+| Plumage Key || <code>StaffOfficialTitle</code>
+|-
+| Description ||  title of individual named in <code>StaffName</code>; empty string otherwise
+|-
+| Field name (XML) || OfficialTitle
+|-
+| Field label (TSDR) || N/A
+|}
 ==x==
 
 
-===Office Data===
+
 ===Correspondent Data===
 ===Diagnostic Data===
 ==Recurring entries==
