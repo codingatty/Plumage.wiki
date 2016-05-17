@@ -323,13 +323,16 @@ This section describes content where there is one unique value for a particular 
 | Field label (TSDR) || N/A
 |}
 ===Correspondent Data===
-
+(still under construction)
 
 
 
 ===Diagnostic Data===
+(still under construction)
 ==Recurring entries==
 ===Mark events===
+(still under construction)
 ===Applicants===
+(still under construction)
 ===Assignments===
-
+(still under construction)
