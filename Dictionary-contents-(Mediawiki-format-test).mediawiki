@@ -198,7 +198,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || Register
 |-
-| Notes || In ST.66, the PTO reports this as ''Principal'' or ''Supplemental''. In ST.96, the PTO reports this as ''Primary'' or ''Supplemental''. Regardless of source, Plumage reports this as ''Principal'' or ''Supplemental''.
+| Notes || In ST.66, the PTO reports this as "''Principal''" or "Supplemental". In ST.96, the PTO reports this as "''Primary''" or "Supplemental". Regardless of source, Plumage reports this as "Principal" or "Supplemental", using the statutory terminology. 15 U.S.C. §§ [https://www.law.cornell.edu/uscode/text/15/1051 1051], [https://www.law.cornell.edu/uscode/text/15/1091 1091].
 |}
 ====RenewalDate====
 {|
@@ -322,11 +322,11 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field label (TSDR) || N/A
 |}
-==x==
-
-
-
 ===Correspondent Data===
+
+
+
+
 ===Diagnostic Data===
 ==Recurring entries==
 ===Mark events===
