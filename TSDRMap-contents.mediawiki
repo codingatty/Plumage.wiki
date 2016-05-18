@@ -58,404 +58,404 @@ This section describes content where there is one unique value for a particular 
 ====ApplicationNumber====
 {|
 |-
-| Plumage Key || <code>ApplicationNumber</code>
+| Plumage key || <code>ApplicationNumber</code>
 |-
 | Description || application serial number
 |-
-| Field name (XML) || ST.66: ApplicationNumber<br>ST.96: ApplicationNumberText
+| XML field name || ST.66: ApplicationNumber<br>ST.96: ApplicationNumberText
 |-
-| Field label (TSDR) || US Serial Number
+| TSDR field label || US Serial Number
 |}
 ====ApplicationDate====
 {|
 |-
-| Plumage Key || <code>ApplicationDate</code>
+| Plumage key || <code>ApplicationDate</code>
 |-
 | Description ||  application filing date
 |-
-| Field name (XML) || ApplicationDate
+| XML field name || ApplicationDate
 |-
-| Field label (TSDR) || Application Filing Date
+| TSDR field label || Application Filing Date
 |}
 ====ApplicationDateTruncated====
 {|
 |-
-| Plumage Key || <code>ApplicationDateTruncated</code>
+| Plumage key || <code>ApplicationDateTruncated</code>
 |-
 | Description ||  application filing date, truncated to date-only
 |-
-| Field name (XML) || derived from ApplicationDate, above
+| XML field name || derived from ApplicationDate, above
 |-
-| Field label (TSDR) || Application Filing Date
+| TSDR field label || Application Filing Date
 |}
 ====RegistrationNumber====
 {|
 |-
-| Plumage Key || <code>RegistrationNumber</code>
+| Plumage key || <code>RegistrationNumber</code>
 |-
 | Description || registration number, if any; empty string otherwise
 |-
-| Field name (XML) || RegistrationNumber
+| XML field name || RegistrationNumber
 |-
-| Field label (TSDR) || US Registration Number
+| TSDR field label || US Registration Number
 |}
 ====RegistrationDate====
 {|
 |-
-| Plumage Key || <code>RegistrationDate</code>
+| Plumage key || <code>RegistrationDate</code>
 |-
 | Description ||  registration date, if any; empty string otherwise
 |-
-| Field name (XML) || RegistrationDate
+| XML field name || RegistrationDate
 |-
-| Field label (TSDR) || Registration Date
+| TSDR field label || Registration Date
 |}
 ====RegistrationDateTruncated====
 {|
 |-
-| Plumage Key || <code>RegistrationDateTruncated</code>
+| Plumage key || <code>RegistrationDateTruncated</code>
 |-
 | Description ||  registration  date, if any, truncated to date-only; empty string otherwise
 |-
-| Field name (XML) || derived from RegistrationDate, above
+| XML field name || derived from RegistrationDate, above
 |-
-| Field label (TSDR) || Registration Date
+| TSDR field label || Registration Date
 |}
 ====MarkCurrentStatusDate====
 {|
 |-
-| Plumage Key || <code>MarkCurrentStatusDate</code>
+| Plumage key || <code>MarkCurrentStatusDate</code>
 |-
 | Description ||  date of the current status of the trademark
 |-
-| Field name (XML) || MarkCurrentStatusDate
+| XML field name || MarkCurrentStatusDate
 |-
-| Field label (TSDR) || Status Date
+| TSDR field label || Status Date
 |}
 ====MarkCurrentStatusDateTruncated====
 {|
 |-
-| Plumage Key || <code>MarkCurrentStatusDateTruncated</code>
+| Plumage key || <code>MarkCurrentStatusDateTruncated</code>
 |-
 | Description ||  status date, truncated to date-only
 |-
-| Field name (XML) || derived from MarkCurrentStatusDate, above
+| XML field name || derived from MarkCurrentStatusDate, above
 |-
-| Field label (TSDR) || Status Date
+| TSDR field label || Status Date
 |}
 ====MarkCurrentStatusExternalDescriptionText====
 {|
 |-
-| Plumage Key || <code>MarkCurrentStatusExternalDescriptionText</code>
+| Plumage key || <code>MarkCurrentStatusExternalDescriptionText</code>
 |-
 | Description ||  long status description, human-readable
 |-
-| Field name (XML) || MarkCurrentStatusExternalDescriptionText
+| XML field name || MarkCurrentStatusExternalDescriptionText
 |-
-| Field label (TSDR) || Status
+| TSDR field label || Status
 |}
 ====MarkVerbalElementText====
 {|
 |-
-| Plumage Key || <code>MarkVerbalElementText</code>
+| Plumage key || <code>MarkVerbalElementText</code>
 |-
 | Description ||  text of trademark
 |-
-| Field name (XML) || MarkVerbalElementText
+| XML field name || MarkVerbalElementText
 |-
-| Field label (TSDR) || Mark
+| TSDR field label || Mark
 |}
 ====PublicationDate====
 {|
 |-
-| Plumage Key || <code>PublicationDate</code>
+| Plumage key || <code>PublicationDate</code>
 |-
 | Description ||  publication date, if any; empty string otherwise
 |-
-| Field name (XML) || PublicationDate
+| XML field name || PublicationDate
 |-
-| Field label (TSDR) || Publication Date
+| TSDR field label || Publication Date
 |}
 ====PublicationDateTruncated====
 {|
 |-
-| Plumage Key || <code>PublicationDateTruncated</code>
+| Plumage key || <code>PublicationDateTruncated</code>
 |-
 | Description ||  publication date, if any, truncated to date-only; empty string otherwise
 |-
-| Field name (XML) || derived from PublicationDate, above
+| XML field name || derived from PublicationDate, above
 |-
-| Field label (TSDR) || Publication Date
+| TSDR field label || Publication Date
 |}
 ====RegisterCategory====
 {|
 |-
-| Plumage Key || <code>RegisterCategory</code>
+| Plumage key || <code>RegisterCategory</code>
 |-
 | Description ||  register (Primary or Secondary) on which the mark is registered or sought to be registered
 |-
-| Field name (XML) || RegisterCategory
+| XML field name || RegisterCategory
 |-
-| Field label (TSDR) || Register
+| TSDR field label || Register
 |-
 | Notes || In ST.66, the PTO reports this as "''Principal''" or "Supplemental". In ST.96, the PTO reports this as "''Primary''" or "Supplemental". Regardless of source, Plumage reports this as "Principal" or "Supplemental", using the statutory terminology. 15 U.S.C. §§ [https://www.law.cornell.edu/uscode/text/15/1051 1051], [https://www.law.cornell.edu/uscode/text/15/1091 1091].
 |}
 ====RenewalDate====
 {|
 |-
-| Plumage Key || <code>RenewalDate</code>
+| Plumage key || <code>RenewalDate</code>
 |-
 | Description ||  renewal date, if any; empty string otherwise
 |-
-| Field name (XML) || RenewalDate
+| XML field name || RenewalDate
 |-
-| Field label (TSDR) || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
+| TSDR field label || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
 ====RenewalDateTruncated====
 {|
 |-
-| Plumage Key || <code>RenewalDateTruncated</code>
+| Plumage key || <code>RenewalDateTruncated</code>
 |-
 | Description ||  renewal date, if any, truncated to date-only; empty string otherwise
 |-
-| Field name (XML) || derived from RenewalDate, above
+| XML field name || derived from RenewalDate, above
 |-
-| Field label (TSDR) || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
+| TSDR field label || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
 ====InternationalApplicationNumber====
 {|
 |-
-| Plumage Key || <code>InternationalApplicationNumber</code>
+| Plumage key || <code>InternationalApplicationNumber</code>
 |-
 | Description ||  international application no., if any
 |-
-| Field name (XML) || ST.66: InternationalApplicationNumber<br>ST.96: ApplicationNumber/ApplicationNumberText (where the AssociationCategory is 'International application or registration')
+| XML field name || ST.66: InternationalApplicationNumber<br>ST.96: ApplicationNumber/ApplicationNumberText (where the AssociationCategory is 'International application or registration')
 |-
-| Field label (TSDR) || International Application(s)/Registration(s) Based on this Property (section "'''Related Properties Information'''")
+| TSDR field label || International Application(s)/Registration(s) Based on this Property (section "'''Related Properties Information'''")
 |}
 ====InternationalRegistrationNumber====
 {|
 |-
-| Plumage Key || <code>InternationalRegistrationNumber</code>
+| Plumage key || <code>InternationalRegistrationNumber</code>
 |-
 | Description ||  international registration no., if any
 |-
-| Field name (XML) || InternationalRegistrationNumber
+| XML field name || InternationalRegistrationNumber
 |-
-| Field label (TSDR) || International Registration Number (section "'''Related Properties Information'''")
+| TSDR field label || International Registration Number (section "'''Related Properties Information'''")
 |}
 ===Office Data===
 ====LawOfficeAssignedText====
 {|
 |-
-| Plumage Key || <code>LawOfficeAssignedText</code>
+| Plumage key || <code>LawOfficeAssignedText</code>
 |-
 | Description ||  office at the PTO to which the case is assigned
 |-
-| Field name (XML) || LawOfficeAssignedText
+| XML field name || LawOfficeAssignedText
 |-
-| Field label (TSDR) || Law Office Assigned (section "'''TM Staff and Location Information'''")
+| TSDR field label || Law Office Assigned (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationText====
 {|
 |-
-| Plumage Key || <code>CurrentLocationText</code>
+| Plumage key || <code>CurrentLocationText</code>
 |-
 | Description ||  location of trademark file at PTO
 |-
-| Field name (XML) || CurrentLocationText
+| XML field name || CurrentLocationText
 |-
-| Field label (TSDR) || Current Location (section "'''TM Staff and Location Information'''")
+| TSDR field label || Current Location (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationCode====
 {|
 |-
-| Plumage Key || <code>CurrentLocationCode</code>
+| Plumage key || <code>CurrentLocationCode</code>
 |-
 | Description ||  code corresponding to CurrentLocationText
 |-
-| Field name (XML) || CurrentLocationCode
+| XML field name || CurrentLocationCode
 |-
-| Field label (TSDR) || N/A
+| TSDR field label || N/A
 |}
 ====CurrentLocationDate====
 {|
 |-
-| Plumage Key || <code>CurrentLocationDate</code>
+| Plumage key || <code>CurrentLocationDate</code>
 |-
 | Description ||  date in current location
 |-
-| Field name (XML) || CurrentLocationDate
+| XML field name || CurrentLocationDate
 |-
-| Field label (TSDR) || Date in Location (section "'''TM Staff and Location Information'''")
+| TSDR field label || Date in Location (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationDateTruncated====
 {|
 |-
-| Plumage Key || <code>CurrentLocationDateTruncated</code>
+| Plumage key || <code>CurrentLocationDateTruncated</code>
 |-
 | Description ||  date in current location, truncated to date-only
 |-
-| Field name (XML) || derived from CurrentLocationDate, above
+| XML field name || derived from CurrentLocationDate, above
 |-
-| Field label (TSDR) || Date in Location (section "'''TM Staff and Location Information'''")
+| TSDR field label || Date in Location (section "'''TM Staff and Location Information'''")
 |}
 ====StaffName====
 {|
 |-
-| Plumage Key || <code>StaffName</code>
+| Plumage key || <code>StaffName</code>
 |-
 | Description ||  name of individual, if any, at the PTO to whom the case is assigned; empty string otherwise
 |-
-| Field name (XML) || StaffName
+| XML field name || StaffName
 |-
-| Field label (TSDR) || TM Attorney (section "'''TM Staff and Location Information'''")
+| TSDR field label || TM Attorney (section "'''TM Staff and Location Information'''")
 |}
 ====StaffOfficialTitle====
 {|
 |-
-| Plumage Key || <code>StaffOfficialTitle</code>
+| Plumage key || <code>StaffOfficialTitle</code>
 |-
 | Description ||  title of individual named in <code>StaffName</code>; empty string otherwise
 |-
-| Field name (XML) || OfficialTitle
+| XML field name || OfficialTitle
 |-
-| Field label (TSDR) || N/A
+| TSDR field label || N/A
 |}
 ===Correspondent Data===
 ====CorrespondentName====
 {|
 |-
-| Plumage Key || <code>CorrespondentName</code>
+| Plumage key || <code>CorrespondentName</code>
 |-
 | Description ||  name of correspondent listed for applicant
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[1] <br>ST.96: NationalCorrespondent / ... / PersonFullName
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[1] <br>ST.96: NationalCorrespondent / ... / PersonFullName
 |-
-| Field label (TSDR) || Correspondent: Correspondent  (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Correspondent  (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentOrganization====
 {|
 |-
-| Plumage Key || <code>CorrespondentOrganization</code>
+| Plumage key || <code>CorrespondentOrganization</code>
 |-
 | Description ||  organization of correspondent 
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[2] <br>ST.96: NationalCorrespondent / ... / OrganizationStandardName
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[2] <br>ST.96: NationalCorrespondent / ... / OrganizationStandardName
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentAddressLine01====
 {|
 |-
-| Plumage Key || <code>CorrespondentAddressLine01</code>
+| Plumage key || <code>CorrespondentAddressLine01</code>
 |-
 | Description ||  correspondent address, line 1
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressBuilding <br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '1')''
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressBuilding <br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '1')''
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentAddressLine02====
 {|
 |-
-| Plumage Key || <code>CorrespondentAddressLine02</code>
+| Plumage key || <code>CorrespondentAddressLine02</code>
 |-
 | Description ||  correspondent address, line 2
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressStreet<br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '2')''
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressStreet<br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '2')''
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentAddressCity====
 {|
 |-
-| Plumage Key || <code>CorrespondentAddressCity</code>
+| Plumage key || <code>CorrespondentAddressCity</code>
 |-
 | Description ||  city for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressCity<br>ST.96: NationalCorrespondent / ... / CityName
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressCity<br>ST.96: NationalCorrespondent / ... / CityName
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentAddressGeoRegion====
 {|
 |-
-| Plumage Key || <code>CorrespondentAddressGeoRegion</code>
+| Plumage key || <code>CorrespondentAddressGeoRegion</code>
 |-
 | Description ||  geographical region (usually state or province) for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressState<br>ST.96: NationalCorrespondent / ... / GeographicRegionName
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressState<br>ST.96: NationalCorrespondent / ... / GeographicRegionName
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentPostalCode====
 {|
 |-
-| Plumage Key || <code>CorrespondentPostalCode</code>
+| Plumage key || <code>CorrespondentPostalCode</code>
 |-
 | Description ||  postal code (e.g., ZIP code) for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressPostcode<br>ST.96: NationalCorrespondent / ... / PostalCode
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressPostcode<br>ST.96: NationalCorrespondent / ... / PostalCode
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentCountryCode====
 {|
 |-
-| Plumage Key || <code>CorrespondentCountryCode</code>
+| Plumage key || <code>CorrespondentCountryCode</code>
 |-
 | Description ||  ISO 3166 country code for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FormattedAddressCountryCode<br>ST.96: NationalCorrespondent / ... / CountryCode
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FormattedAddressCountryCode<br>ST.96: NationalCorrespondent / ... / CountryCode
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentCombinedAddress====
 {|
 |-
-| Plumage Key || <code>CorrespondentCombinedAddress</code>
+| Plumage key || <code>CorrespondentCombinedAddress</code>
 |-
 | Description ||  multiple name/address values for correspondent (convenience field);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, seperated by the '/' character.
 |-
-| Field name (XML) || multiple
+| XML field name || multiple
 |-
-| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |-
 | Notes || See section ''Addresses'', above].
 |}
 ====CorrespondentPhoneNumber====
 {|
 |-
-| Plumage Key || <code>CorrespondentPhoneNumber</code>
+| Plumage key || <code>CorrespondentPhoneNumber</code>
 |-
 | Description ||  telephone number for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Phone<br>ST.96: NationalCorrespondent / ... / PhoneNumber
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Phone<br>ST.96: NationalCorrespondent / ... / PhoneNumber
 |-
-| Field label (TSDR) || Correspondent: Phone (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Phone (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentFaxNumber====
 {|
 |-
-| Plumage Key || <code>CorrespondentFaxNumber</code>
+| Plumage key || <code>CorrespondentFaxNumber</code>
 |-
 | Description ||  fax number for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Fax<br>ST.96: NationalCorrespondent / ... / FaxNumber
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Fax<br>ST.96: NationalCorrespondent / ... / FaxNumber
 |-
-| Field label (TSDR) || Correspondent: Fax (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Fax (section "'''Attorney/Correspondence Information'''")
 |}
 ====CorrespondentEmailAddress====
 {|
 |-
-| Plumage Key || <code>CorrespondentEmailAddress</code>
+| Plumage key || <code>CorrespondentEmailAddress</code>
 |-
 | Description ||  email address for correspondent
 |-
-| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Email<br>ST.96: NationalCorrespondent / ... / EmailAddressText
+| XML field name || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Email<br>ST.96: NationalCorrespondent / ... / EmailAddressText
 |-
-| Field label (TSDR) || Correspondent: Correspondent e-mail (section "'''Attorney/Correspondence Information'''")
+| TSDR field label || Correspondent: Correspondent e-mail (section "'''Attorney/Correspondence Information'''")
 |}
 
 ===Diagnostic Data===
@@ -466,161 +466,161 @@ In the descriptions below, "XML file" refers to the XML file containing the TSDR
 ====DiagnosticInfoXSLTFilename====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTFilename</code>
+| Plumage key || <code>DiagnosticInfoXSLTFilename</code>
 |-
 | Description ||  name of the XSL file
 |}
 ====DiagnosticInfoXSLTLocation====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTLocation</code>
+| Plumage key || <code>DiagnosticInfoXSLTLocation</code>
 |-
 | Description ||  location of the XSL file
 |}
 ====DiagnosticInfoXSLTVersion====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTVersion</code>
+| Plumage key || <code>DiagnosticInfoXSLTVersion</code>
 |-
 | Description ||  XSL file version information
 |}
 ====DiagnosticInfoXSLTDate====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTDate</code>
+| Plumage key || <code>DiagnosticInfoXSLTDate</code>
 |-
 | Description ||  date of the XSL file 
 |}
 ====DiagnosticInfoXSLTFormat====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTFormat</code>
+| Plumage key || <code>DiagnosticInfoXSLTFormat</code>
 |-
 | Description ||  XML format that the XSL file is designed to parse ("ST.66" or "ST.96")
 |}
 ====DiagnosticInfoXSLTAuthor====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTAuthor</code>
+| Plumage key || <code>DiagnosticInfoXSLTAuthor</code>
 |-
 | Description ||  author of XSL file
 |}
 ====DiagnosticInfoXSLTURL====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTURL</code>
+| Plumage key || <code>DiagnosticInfoXSLTURL</code>
 |-
 | Description ||  URL for XSL file development
 |}
 ====DiagnosticInfoXSLTCopyright====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTCopyright</code>
+| Plumage key || <code>DiagnosticInfoXSLTCopyright</code>
 |-
 | Description ||  copyright information/notice for XSL file 
 |}
 ====DiagnosticInfoXSLTLicense====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTLicense</code>
+| Plumage key || <code>DiagnosticInfoXSLTLicense</code>
 |-
 | Description ||  license information for XSL file 
 |}
 ====DiagnosticInfoXSLTLicenseURL====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLTLicenseURL</code>
+| Plumage key || <code>DiagnosticInfoXSLTLicenseURL</code>
 |-
 | Description ||  license URL for XSL file 
 |}
 ====DiagnosticInfoImplementationName====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationName</code>
+| Plumage key || <code>DiagnosticInfoImplementationName</code>
 |-
 | Description ||  Name of the Plumage implementation (e.g., "Plumage-dotnet", "Plumage-py") 
 |}
 ====DiagnosticInfoImplementationVersion====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationVersion</code>
+| Plumage key || <code>DiagnosticInfoImplementationVersion</code>
 |-
 | Description ||  Plumage implementation version information
 |}
 ====DiagnosticInfoImplementationDate====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationDate</code>
+| Plumage key || <code>DiagnosticInfoImplementationDate</code>
 |-
 | Description ||  date of the Plumage implementation
 |}
 ====DiagnosticInfoImplementationAuthor====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationAuthor</code>
+| Plumage key || <code>DiagnosticInfoImplementationAuthor</code>
 |-
 | Description ||  author of the Plumage implementation
 |}
 ====DiagnosticInfoImplementationURL====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationURL</code>
+| Plumage key || <code>DiagnosticInfoImplementationURL</code>
 |-
 | Description ||  URL for Plumage implementation development
 |}
 ====DiagnosticInfoImplementationCopyright====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationCopyright</code>
+| Plumage key || <code>DiagnosticInfoImplementationCopyright</code>
 |-
 | Description ||  copyright information/notice for Plumage implementation development
 |}
 ====DiagnosticInfoImplementationLicense====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationLicense</code>
+| Plumage key || <code>DiagnosticInfoImplementationLicense</code>
 |-
 | Description ||  license information for Plumage implementation 
 |}
 ====DiagnosticInfoImplementationLicenseURL====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoImplementationLicenseURL</code>
+| Plumage key || <code>DiagnosticInfoImplementationLicenseURL</code>
 |-
 | Description ||  license URL for Plumage implementation 
 |}
 ====DiagnosticInfoExecutionDateTime====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoExecutionDateTime</code>
+| Plumage key || <code>DiagnosticInfoExecutionDateTime</code>
 |-
 | Description ||  date and time of Plumage execution
 |}
 ====DiagnosticInfoXMLSource====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXMLSource</code>
+| Plumage key || <code>DiagnosticInfoXMLSource</code>
 |-
 | Description ||  source (URL or other location) of XML file 
 |}
 ====DiagnosticInfoXSLProcessorVersion====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLProcessorVersion</code>
+| Plumage key || <code>DiagnosticInfoXSLProcessorVersion</code>
 |-
 | Description ||  version number of XSL processor
 |}
 ====DiagnosticInfoXSLProcessorVendor====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLProcessorVendor</code>
+| Plumage key || <code>DiagnosticInfoXSLProcessorVendor</code>
 |-
 | Description ||  vendor information for XSL processor
 |}
 ====DiagnosticInfoXSLProcessorVendorURL====
 {|
 |-
-| Plumage Key || <code>DiagnosticInfoXSLProcessorVendorURL</code>
+| Plumage key || <code>DiagnosticInfoXSLProcessorVendorURL</code>
 |-
 | Description ||  URL of XSL processor vendor 
 |}
