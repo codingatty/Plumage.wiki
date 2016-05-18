@@ -209,7 +209,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || RenewalDate
 |-
-| Field label (TSDR) || Renewal Date (under "Maintenance Filings or Post Registration Information" section)
+| Field label (TSDR) || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
 ====RenewalDateTruncated====
 {|
@@ -220,7 +220,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || derived from RenewalDate, above
 |-
-| Field label (TSDR) || Renewal Date (under "Maintenance Filings or Post Registration Information" section)
+| Field label (TSDR) || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
 ====InternationalApplicationNumber====
 {|
@@ -231,7 +231,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || ST.66: InternationalApplicationNumber<br>ST.96: ApplicationNumber/ApplicationNumberText (where the AssociationCategory is 'International application or registration')
 |-
-| Field label (TSDR) || International Application(s)/Registration(s) Based on this Property
+| Field label (TSDR) || International Application(s)/Registration(s) Based on this Property (section "'''Related Properties Information'''")
 |}
 ====InternationalRegistrationNumber====
 {|
@@ -242,7 +242,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || InternationalRegistrationNumber
 |-
-| Field label (TSDR) || International Registration Number
+| Field label (TSDR) || International Registration Number (section "'''Related Properties Information'''")
 |}
 ===Office Data===
 ====LawOfficeAssignedText====
@@ -254,7 +254,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || LawOfficeAssignedText
 |-
-| Field label (TSDR) || Law Office Assigned (section "TM Staff and Location Information")
+| Field label (TSDR) || Law Office Assigned (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationText====
 {|
@@ -265,7 +265,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || CurrentLocationText
 |-
-| Field label (TSDR) || Current Location (section "TM Staff and Location Information")
+| Field label (TSDR) || Current Location (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationCode====
 {|
@@ -287,7 +287,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || CurrentLocationDate
 |-
-| Field label (TSDR) || Date in Location (section "TM Staff and Location Information")
+| Field label (TSDR) || Date in Location (section "'''TM Staff and Location Information'''")
 |}
 ====CurrentLocationDateTruncated====
 {|
@@ -298,7 +298,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || derived from CurrentLocationDate, above
 |-
-| Field label (TSDR) || Date in Location (section "TM Staff and Location Information")
+| Field label (TSDR) || Date in Location (section "'''TM Staff and Location Information'''")
 |}
 ====StaffName====
 {|
@@ -309,7 +309,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Field name (XML) || StaffName
 |-
-| Field label (TSDR) || TM Attorney (section "TM Staff and Location Information")
+| Field label (TSDR) || TM Attorney (section "'''TM Staff and Location Information'''")
 |}
 ====StaffOfficialTitle====
 {|
@@ -323,9 +323,140 @@ This section describes content where there is one unique value for a particular 
 | Field label (TSDR) || N/A
 |}
 ===Correspondent Data===
-(still under construction)
-
-
+====CorrespondentName====
+{|
+|-
+| Plumage Key || <code>CorrespondentName</code>
+|-
+| Description ||  name of correspondent listed for applicant
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[1] <br>ST.96: NationalCorrespondent / ... / PersonFullName
+|-
+| Field label (TSDR) || Correspondent: Correspondent  (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentOrganization====
+{|
+|-
+| Plumage Key || <code>CorrespondentOrganization</code>
+|-
+| Description ||  organization of correspondent 
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FreeFormatNameLine[2] <br>ST.96: NationalCorrespondent / ... / OrganizationStandardName
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentAddressLine01====
+{|
+|-
+| Plumage Key || <code>CorrespondentAddressLine01</code>
+|-
+| Description ||  correspondent address, line 1
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressBuilding <br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '1')''
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentAddressLine02====
+{|
+|-
+| Plumage Key || <code>CorrespondentAddressLine02</code>
+|-
+| Description ||  correspondent address, line 2
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressStreet<br>ST.96: NationalCorrespondent / ... / AddressLineText ''(where sequenceNumber = '2')''
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentAddressCity====
+{|
+|-
+| Plumage Key || <code>CorrespondentAddressCity</code>
+|-
+| Description ||  city for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressCity<br>ST.96: NationalCorrespondent / ... / CityName
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentAddressGeoRegion====
+{|
+|-
+| Plumage Key || <code>CorrespondentAddressGeoRegion</code>
+|-
+| Description ||  geographical region (usually state or province) for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressState<br>ST.96: NationalCorrespondent / ... / GeographicRegionName
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentPostalCode====
+{|
+|-
+| Plumage Key || <code>CorrespondentPostalCode</code>
+|-
+| Description ||  postal code (e.g., ZIP code) for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / AddressPostcode<br>ST.96: NationalCorrespondent / ... / PostalCode
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentCountryCode====
+{|
+|-
+| Plumage Key || <code>CorrespondentCountryCode</code>
+|-
+| Description ||  ISO 3166 country code for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / FormattedAddressCountryCode<br>ST.96: NationalCorrespondent / ... / CountryCode
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentCombinedAddress====
+{|
+|-
+| Plumage Key || <code>CorrespondentCombinedAddress</code>
+|-
+| Description ||  multiple name/address values for correspondent (convenience field);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, seperated by the '/' character.
+|-
+| Field name (XML) || multiple
+|-
+| Field label (TSDR) || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
+|-
+| Notes || See section ''Addresses'', above].
+|}
+====CorrespondentPhoneNumber====
+{|
+|-
+| Plumage Key || <code>CorrespondentPhoneNumber</code>
+|-
+| Description ||  telephone number for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Phone<br>ST.96: NationalCorrespondent / ... / PhoneNumber
+|-
+| Field label (TSDR) || Correspondent: Phone (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentFaxNumber====
+{|
+|-
+| Plumage Key || <code>CorrespondentFaxNumber</code>
+|-
+| Description ||  fax number for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Fax<br>ST.96: NationalCorrespondent / ... / FaxNumber
+|-
+| Field label (TSDR) || Correspondent: Fax (section "'''Attorney/Correspondence Information'''")
+|}
+====CorrespondentEmailAddress====
+{|
+|-
+| Plumage Key || <code>CorrespondentEmailAddress</code>
+|-
+| Description ||  email address for correspondent
+|-
+| Field name (XML) || ST.66: Representative ''(where Comment = 'Domestic Correspondent')'' / ... / Email<br>ST.96: NationalCorrespondent / ... / EmailAddressText
+|-
+| Field label (TSDR) || Correspondent: Correspondent e-mail (section "'''Attorney/Correspondence Information'''")
+|}
 
 ===Diagnostic Data===
 (still under construction)
