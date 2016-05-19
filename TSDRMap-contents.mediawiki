@@ -2,7 +2,7 @@
 ===Basics===
 The <code>TSDRMap</code> is a dictionary containing a series of attributes of the requested trademark application or registration.  Most of the entries are simple strings. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
 
-Certain data occurs more than once, and so cannot be represented as a single string.  In these cases, the entry is a list, and each item in the list is itself a dictionary. For example, during the course of a trademark application it will have many events: the initial application, perhaps multiple office actions, publication, registration, renewals, etc. These are represented by a list of Mark Events. The <code>TSDRMap</code> entry with the key <code>MarkEventList</code> is a list of dictionaries, each one of which corresponds to a single Mark Event. For example, there will generally be an element in the list representing the initial application. That element will be represented by a dictionary; and in that dictionary, the entry with the key <code>MarkEventDescription</code> will be something like "NEW APPLICATION ENTERED IN TRAM" (The PTO's use of the acronym "TRAM" here refers to the PTO's Trademark Reporting and Monitoring system).
+Certain data occurs more than once, and so cannot be represented as a single string.  In these cases, the entry is a list, and each item in the list is itself a dictionary. For example, during the course of a trademark application it will have many events: the initial application, perhaps multiple office actions, publication, registration, renewals, etc. These are represented by a list of Mark Events. The <code>TSDRMap</code> entry with the key <code>MarkEventList</code> is a list of dictionaries, each one of which corresponds to a single Mark Event. For example, there will generally be an element in the list representing the initial application. That element will be represented by a dictionary; and in that dictionary, the entry with the key <code>MarkEventDescription</code> will be something like "NEW APPLICATION ENTERED IN TRAM" (the PTO's use of the acronym "TRAM" here refers to the PTO's Trademark Reporting and Monitoring system).
 
 Any entry that contains a list rather than a simple string is denoted by a key that ends in "List"; and no non-list entries have a key that ends in "List".
 
@@ -45,9 +45,9 @@ In general, Plumage uses as its key names the same names used as XML tags in the
 ==Using the tables==
 In the tables below, the following information is presented:
 * Plumage key name;
-* Short description of the data
+* Short description of the data;
 * One or more identifiers sufficient to locate the data in the PTO XML files;
-* The equivalent label as used by the PTO on [TSDR](http://tsdr.uspto.gov).
+* The equivalent label as used by the PTO on [http://tsdr.uspto.gov TSDR];
 * Notes, if applicable.
 
 For each of the data items returned
