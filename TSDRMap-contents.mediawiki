@@ -31,7 +31,7 @@ Currently, Plumage reports three types of list data:
 * <code>AssignmentList</code>: Information about assignment or other transfers of ownership of the trademark or trademark application.
 
 ===Data representation===
-In almost every case, data is returned in exactly the same format as provided by the PTO. For example, an application number is an eight-digit string such as "86799303", even though PTO documents may refer to it as "86/799,303" (meaning series 86, application serial no. 799,303). However, Plumage provides what I call "convenience values" that are derived from values provided by the PTO as a convenience to the programmer.  These are primarily used for dates and addresses. In addition, Plumage generates diagnostic data about the execution of Plumage itself for use in debugging (see "Diagnostic Data", below).
+In almost every case, data is returned in exactly the same format as provided by the PTO. For example, an application number is an eight-digit string such as "86799303", even though PTO documents may refer to it as "86/799,303" (meaning series 86, application serial no. 799,303). However, Plumage also provides what I call "convenience values" that are derived from values provided by the PTO as a convenience to the programmer.  These are primarily used for dates and addresses. In addition, Plumage generates diagnostic data about the execution of Plumage itself for use in debugging (see "Diagnostic Data", below).
 ====Dates====
 The PTO provides several dates in a format that includes a time of day, usually one that has no significance (almost always being "04:00" or "05:00"). For example, the application date may be provided in the form "2015-10-26-04:00", and the key <code>ApplicationDate</code> will have a value "2015-10-26-04:00". However, because most programs will want to ignore the superfluous "-04:00", the key <code>ApplicationDateTruncated</code> is also provided, having a value "2015-10-26". Most applications will probably want to use the truncated form.
 ====Addresses====
@@ -82,7 +82,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Plumage key || <code>ApplicationDateTruncated</code>
 |-
-| Description ||  application filing date, truncated to date-only
+| Description ||  application filing date, truncated to date-only (convenience value)
 |-
 | XML field name || derived from ApplicationDate, above
 |-
@@ -115,7 +115,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Plumage key || <code>RegistrationDateTruncated</code>
 |-
-| Description ||  registration  date, if any, truncated to date-only; empty string otherwise
+| Description ||  registration  date, if any, truncated to date-only; empty string otherwise (convenience value)
 |-
 | XML field name || derived from RegistrationDate, above
 |-
@@ -137,7 +137,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Plumage key || <code>MarkCurrentStatusDateTruncated</code>
 |-
-| Description ||  status date, truncated to date-only
+| Description ||  status date, truncated to date-only (convenience value)
 |-
 | XML field name || derived from MarkCurrentStatusDate, above
 |-
@@ -416,7 +416,7 @@ This section describes content where there is one unique value for a particular 
 |-
 | Plumage key || <code>CorrespondentCombinedAddress</code>
 |-
-| Description ||  multiple name/address values for correspondent (convenience field);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, seperated by the '/' character.
+| Description ||  multiple name/address values for correspondent (convenience value);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, seperated by the '/' character.
 |-
 | XML field name || multiple
 |-
