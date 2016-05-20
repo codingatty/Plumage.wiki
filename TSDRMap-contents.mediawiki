@@ -625,8 +625,74 @@ In the descriptions below, "XML file" refers to the XML file containing the TSDR
 | Description ||  URL of XSL processor vendor 
 |}
 ==Recurring entries==
+Recurring data is data that can occur multiple times for a trademark. For example, typically a number of events will occur in the course of a trademark registrations lifetime:
+*An application is filed;
+*the application is assigned to a PTO trademark examiner;
+*the examiner issues an office action;
+*the applicant responds to the office action;
+*the application is approved for publication;
+*the application is published;
+*the mark is registered.
+There's more, but this is sufficient to illustrate that there are some things that, unlike single value things like the date of application, occur multiple times and need to be represented as lists, rather than single-value items. In the example above, each of the bullet items is a "mark event", and presented in a "mark event list".
+
+Plumage provides three lists of recurring data:
+* <code>MarkEventList</code>: Information about events at various stages of prosecution ("Mark Events");
+* <code>ApplicantList</code>: Information about applicant or owner at various stages of prosecution ("Applicants");
+* <code>AssignmentList</code>: Information about assignment or other transfers of ownership of the trademark or trademark application. ("Assignments")
+
+Note that any entry that provides a list rather than a simple string is denoted by a key that ends in "List"; and no non-list entries have a key that ends in "List".
+
+In Plumage-py, each corresponding entry is a Python <code>list</code>; and each entry in the list is a dictionary whose keys and data are each <code>string</code>s.
+
+In Plumage-dotnet, each corresponding entry is of type <code>ArrayList</code>; and each entry in the <code>ArrayList</code> is of type <code>Dictionary<string, Object></code>, whose keys and data are each <code>string</code>s.
+
+Each of the lists is documented in further detail below. See "[[Basic examples]]" to see how these lists can be accessed.
+
 ===Mark events===
-(still under construction)
+====MarkEventEntryNumber====
+{|
+|-
+| Plumage key || <code>MarkEventEntryNumber</code>
+|-
+| Description ||  number associated with the event as supplied by the PTO.  The PTO numbers the first event "1" and the number increments with each succeeding event.
+|-
+| XML field name || MarkEventEntryNumber
+|-
+| TSDR field label || N/A
+|}
+====MarkEventDate====
+{|
+|-
+| Plumage key || <code>MarkEventDate</code>
+|-
+| Description ||  date of the mark event
+|-
+| XML field name || MarkEventDate
+|-
+| TSDR field label || Date (section "'''Prosecution History'''")
+|}
+====MarkEventDateTruncated====
+{|
+|-
+| Plumage key || <code>MarkEventDateTruncated</code>
+|-
+| Description ||  date of the mark event, truncated to date-only (convenience value)
+|-
+| XML field name || MarkEventEntryNumber
+|-
+| TSDR field label || Date (section "'''Prosecution History'''")
+|}
+====MarkEventDescription====
+{|
+|-
+| Plumage key || <code>MarkEventDescription</code>
+|-
+| Description ||  description of the mark event
+|-
+| XML field name || ST66: MarkEventInternalDescriptionText<br>ST96: MarkEventDescriptionText
+|-
+| TSDR field label || Description (section "'''Prosecution History'''")
+|}
 ===Applicants===
 (still under construction)
 ===Assignments===
