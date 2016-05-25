@@ -2,7 +2,7 @@
 
 Plumage is currently comes in two flavors:
 - [Plumage-py](https://github.com/codingatty/Plumage-py) (Python 2.x; current release [V1.1.0](https://github.com/codingatty/Plumage-py/releases/tag/V1.1.0));
-- [Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet) (.NET 4.5.3 or later; current release [V1.0.0](https://github.com/codingatty/Plumage-dotnet/releases/tag/V1.0.0));
+- [Plumage-dotnet](https://github.com/codingatty/Plumage-dotnet) (.NET 4.5.3 or later; current release [V1.1.0](https://github.com/codingatty/Plumage-dotnet/releases/tag/V1.1.0));
 
 Each of these is a full implementation, and neither depends on the other. Both have essentially the same API, subject to inherent differences in their respective platforms. Use the one that best meets your needs.
 
