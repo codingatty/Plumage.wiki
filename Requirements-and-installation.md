@@ -13,7 +13,7 @@ To install Plumage-py:
 
 1. Download and install `lxml` (see "Requirements", above) if not already installed.
 
-2. Download the Plumage-py code. For convenience, you can download a `.zip` or `.gz` file of the most current release from the [https://github.com/codingatty/Plumage-py/releases](Plumage-py releases page).
+2. Download the Plumage-py code. For convenience, you can download a `.zip` or `.gz` file of the most current release from the [Plumage-py releases page](https://github.com/codingatty/Plumage-py/releases). 
 
 3. Create a directory named `Plumage` in your PYTHONPATH.  For testing purposes, you may wish to create the directory as a subdirectory in the same location as your test application.  For general use, you will probably want to place it in the `Libs` / `site-packages` directory.
 
@@ -67,4 +67,4 @@ To install Plumage-dotnet from source:
 
 Use the resulting DLL as you would any other.
 
-If you do not wish to compile from source, you can download a `.dll` file of the most current release from the [https://github.com/codingatty/Plumage-dotnet/releases](Plumage-dotnet releases page). The DLLs posted there include the release number (e.g., `Plumage-1.1.0.dll`); rename to `Plumage.dll`.
+If you do not wish to compile from source, you can download a `.dll` file of the most current release from the [Plumage-dotnet releases page](https://github.com/codingatty/Plumage-dotnet/releases). The DLLs posted there include the release number (e.g., `Plumage-1.1.0.dll`); rename to `Plumage.dll`.
