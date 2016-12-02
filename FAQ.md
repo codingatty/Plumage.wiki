@@ -36,7 +36,7 @@ I looked into this, and determined that there's no dependable way to track an ap
 
 All of these applications and registrations are equally representative of IR no. 0836006 and each has an equal claim to being _the_ application/registration represented by it.  But each has a completely different set of TSDR status data.  As a design decision, I decided that, rather than select one application over all the rest, I would simply not support retrieval by IR number at this time.  I figure the typical user wishing to track a particular application will enter the IR number into TSDR directly to get the application number, which could then be used with Plumage.
 
-I considered, and am still considering, adding a "helper method" that would provide an IR-based API.  I could allow Plumage to accept an IR number, and return a list of application numbers, and the calling program could then interrogate each of those applications.  In the interest of producing a working API, though, I decided to shelve that for now, and maybe add it as an additional feature in the future.  If his is something that interests you, please let me know.
+I considered, and am still considering, adding a "helper method" that would provide an IR-based API.  I could allow Plumage to accept an IR number, and return a list of application numbers, and the calling program could then interrogate each of those applications.  In the interest of producing a working API, though, I decided to shelve that for now, and maybe add it as an additional feature in the future.  If this is something that interests you, please let me know.
 
 <a name="03"/>
 ##3. Why can't I retrieve by U.S. reference number?
