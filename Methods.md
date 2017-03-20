@@ -1,4 +1,4 @@
-##`TSDRReq`
+## `TSDRReq`
 To use Plumage, first create a `TSDRReq` object as follows.
 
 Plumage-py:
@@ -14,7 +14,7 @@ The resulting `TSDRReq` object can then be used to obtain data from the PTO; and
 
 In the following examples, it is assumed that `t` is a `TSDRReq` object.  The phrase "`None`/`null`" refers to `None` in Plumage-py and `null` in Plumage-dotnet.
 
-##`getTSDRInfo`
+## `getTSDRInfo`
 `t.getTSDRInfo`(_identifier_[, _tmtype_])  
 Obtain TSDR information for the identifier _identifier_ (string), which is interpreted depending on the value for _tmtype_ (string).  
 
@@ -28,7 +28,7 @@ If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a loc
 
 If you are using Plumage other than through `getTSDRInfo`, be aware that additional errors may result; see [[Errors and exceptions]].
 
-##`getXMLData`
+## `getXMLData`
 `t.getXMLData`(_identifier_[, _tmtype_])  
 Obtain raw TSDR data for the identifier _identifier_ (string), which is interpreted depending on the value of _tmtype_ (string).  The data obtained depends on the value set by the `setPTOFormat` method and includes at least the XML data, stored in `t.XMLData`.  If the data is in ZIP format, `t.ZipData` is set.  If the ZIP file contains image data, `t.ImageThumb` and `t.ImageFull` are set to that data; otherwise to `None/null`.
 
@@ -43,17 +43,17 @@ Members set:
 * `self.ImageThumb` (optional)
 * `self.ImageFull` (optional)
 
-##`getXMLDataFromFile`
+## `getXMLDataFromFile`
 `t.getXMLDataFromFile`(_filename_)  
 Obtain raw TSDR data from the local file whose path name is _filename_ (string).  `getXMLDataFromFile` sets the same members as `getXMLData`. Generally, `getXMLData` is used instead of this method, which is provided primarily for testing.
 
-##`getXMLDataFromPTO`
+## `getXMLDataFromPTO`
 `t.getXMLDataFromPTO`(_identifier_, _tmtype_)  
 Obtain raw TSDR data from PTO for the identifier _identifier_ (string), which is interpreted depending on the value of _tmtype_ (string).  _tmtype_ must be either "r" or "s"; any other value raises an error.  _identifier_ indicates the number of the record to be retrieved from the PTO.  See `getXMLData` for details on input parameters.  `getXMLDataFromPTO` sets the same members as `getXMLData`.
 
 Generally, `getXMLData` is used instead of this method. 
 
-##`getCSVData`
+## `getCSVData`
 `t.getCSVData`()  
 Transform the XML TSDR data in `t.XMLData` into a list of name-value pairs.  `getCSVData` ordinarily will determine the XML format (ST66 or ST96) and use the appropriate transform supplied as part of Plumage.  However, if an XSLT transform was set with `setXSLT`, that transform will be used instead, overriding the supplied transforms.
 
@@ -63,7 +63,7 @@ Members set:
 * `t.CSVData`
 * `t.CSVDataIsValid`
 
-##`getTSDRMap`
+## `getTSDRMap`
 `t.getTSDRMap`()  
 Refactor key/data pairs in `t.CSVData` into dictionary `t.TSDRMap`.  
 
@@ -71,38 +71,38 @@ See [[Data members]] for detail on the structure of `t.TSDRMap`, and [[TSDRMap c
 
 `getCSVData` must be successfully invoked before using this method.
 
-##`resetXMLData`
+## `resetXMLData`
 `t.resetXMLData`()  
 Clear `t.XMLData` and all other data obtained via `getXMLData`, and invoke `resetCSVData` (and indirectly, `resetTSDRMap`) to clear data derived from `t.XMLData`.
 
-##`resetCSVData`
+## `resetCSVData`
 `t.resetCSVData`()  
 Clear `t.CSVData` and invoke `resetTSDRMap` to clear data derived from `t.CSVData`.
 
-##`resetTSDRMap`
+## `resetTSDRMap`
 `t.resetTSDRMap`()  
 Clear `t.TSDRMap`.
 
-##`setPTOFormat`
+## `setPTOFormat`
 `t.setPTOFormat`(_format_)  
 Set the format of the data to be retrieved from the PTO via `getXMLDataFromPTO` according to string _format_.  Valid values for _format_ are "ST66" (for ST.66-format XML); "ST96" (for ST.96-format XML); and "zip" (for a ZIP file containing XML in PTO-determined format, as well as other data).  An invalid or omitted format will raise an exception; see [[Errors and exceptions]].  
 
 If not set, "zip" will be used.
 
-##`unsetPTOFormat`
+## `unsetPTOFormat`
 `t.unsetPTOFormat`()  
 Return the PTO format to default ("zip"), resetting any previous calls to `setPTOFormat`.
 
-##`setXSLT`
+## `setXSLT`
 `t.setXSLT`(_template_)  
 Specify text of an XSLT transform template to be used to transform the PTO-supplied XML data into key-value pairs.   _template_ is a string of XSLT that performs the transform. If not set (default), Plumage will determine the appropriate template, supplied with Plumage, to transform the XML.
 
 `setXSLT` is intended to allow you to write your own transforms to extract additional or different fields from the XML than is extracted by the default transforms.  It can also be used to substitute replacement transforms if the PTO changes XML data formats and the supplied transforms no longer work correctly.
 
-##`unsetXSLT`
+## `unsetXSLT`
 `t.unsetXSLT`()  
 Return the XSLT transform template to the default (Plumage-supplied), resetting any previous calls to `setXSLT`.
 
-##`reset`
+## `reset`
 `t.reset`()  
 Resets the `TSDRReq` object `t` to an initial state.  Equivalent to `unsetXMLData`, `unsetPTOFormat` and `unsetXSLT`.
