@@ -8,7 +8,7 @@ Each of these is a full implementation, and neither depends on the other. Both h
 
 Table of contents
 =================
-* [[Plumage Home]] (this page)
+* [[Home]] (this page)
 * [[Introduction]]
 * [[Requirements and installation]]
 * [[Basic examples]]
