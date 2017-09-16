@@ -1,4 +1,4 @@
-[[Plumage Home]]
+[[Home]]
 <br>
 [[Introduction]]
 <br>
