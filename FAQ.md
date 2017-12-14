@@ -12,7 +12,8 @@
 [6. Plumage is great!  Can I make a donation to show my gratitude?](#06)
 
 <a name="01"/>
-##1. Why "Plumage"?
+1. Why "Plumage"?
+
 The [Oppedahl Patent Law Firm](http://www.oppedahl.com/) makes available for free a wonderful tool, called "[Feathers](http://www.oppedahl.com/feathers/)", for tracking trademark data through the PTO's former [Trademark Application and Registration Retrieval](http://www.uspto.gov/trademarks/notices/old_TARR.jsp) (TARR) site.  (Get it?  TARR and Feathers?)  The PTO has retired TARR itself in favor of the new [Trademark Status and Document Retrieval](https://tsdr.uspto.gov/) (TSDR) system that Plumage accesses.  
 
 For now, the PTO continues to maintain the TARR interface (but only the interface, not TARR itself) as a front-end to access TSDR (primarily, I think, because so many of the PTO's clients depend on Feathers), but its days are probably numbered.  I wrote Plumage in order to facilitate updating Feathers to use TSDR.  The name "Plumage" is an homage to Feathers, with Carl Oppedahl's blessing.  
@@ -20,7 +21,7 @@ For now, the PTO continues to maintain the TARR interface (but only the interfac
 My friend Paul gets credit for suggesting the name.
 
 <a name="02"/>
-##2. Why can't I retrieve by international registration number?
+2. Why can't I retrieve by international registration number?
 
 Some Feathers users may note that Feathers allows tracking by international registration (IR) number, and Plumage does not.
 
@@ -39,7 +40,7 @@ All of these applications and registrations are equally representative of IR no.
 I considered, and am still considering, adding a "helper method" that would provide an IR-based API.  I could allow Plumage to accept an IR number, and return a list of application numbers, and the calling program could then interrogate each of those applications.  In the interest of producing a working API, though, I decided to shelve that for now, and maybe add it as an additional feature in the future.  If this is something that interests you, please let me know.
 
 <a name="03"/>
-##3. Why can't I retrieve by U.S. reference number?
+3. Why can't I retrieve by U.S. reference number?
 
 TSDR allows a user to retrieve application status by U.S. reference number.  Plumage does not support this for two reasons.
 
@@ -50,7 +51,7 @@ Second, lookup by U.S. reference number introduces the same ambiguity that looku
 As with IR numbers, I could always add a helper app that could return a list of application numbers, if that would be useful.  Let me know.
 
 <a name="04"/>
-##4. Why Python?  Why C#?  Why not [insert language here]?
+4. Why Python?  Why C#?  Why not [insert language here]?
 
 From the start, I wanted Plumage to be something that would be usable by a future version of Feathers.  Feathers is written in VisualBasic.  VisualBasic has been supplanted by VisualBasic .NET, and I figured that any update of Feathers to support TSDR would likely be in that language.  Because of the .NET architecture, any .NET language could be used (see [[Basic examples]] to see examples in C#, VisualBasic and C++), and I simply like C# the best.  It feels like Java without Java's warts to me.
 
@@ -67,7 +68,7 @@ As far as "Why not [insert language here]?" goes, the primary reason is usually 
 * **Any Apple-only languages**.  I don't have any Apple devices, so I'm not able to code and test for IOS or any other Apple operating systems.  Nothing against Apple, if I had one I'd probably give it a try, but I don't.
 
 <a name="05"/>
-##5. Why XSLT?
+5. Why XSLT?
 
 Plumage works by applying an XSLT transform to the PTO-supplied XML file, converting it to a simple comma-separated value (CSV) format, which is then converted to a native data format appropriate to the language implementation.  So why use XSLT?  Why not go directly against the XML?  There are several reasons I opted to implement it this way.
 
@@ -80,7 +81,7 @@ Finally, it's customizable.  If there is a field you want out of the XML that I 
 The only downsides to using XSLT are: 1) in Python, you need to install lxml, because Python 2.x does not have native XSLT support; and 2) XSLT syntax is a little bit arcane, if you're not used to it.
 
 <a name="06"/>
-##6. Plumage is great!  Can I make a donation to show my gratitude?
+6. Plumage is great!  Can I make a donation to show my gratitude?
 
 Short answer: no, but thank you.
 
