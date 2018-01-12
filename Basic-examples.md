@@ -12,7 +12,7 @@ The example below (in Python and multiple .NET languages) illustrate the extract
 
 A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
 
-#Python 
+# Python 
 ```Python
 from Plumage import plumage
 t = plumage.TSDRReq()
@@ -33,7 +33,7 @@ if t.TSDRMapIsValid:
    print "Most recent event: ", most_recent_event["MarkEventDescription"]
    print "Event date: ", most_recent_event["MarkEventDate"]
 ```
-#C# 
+# C# 
 ```C#
 Plumage.TSDRReq t = new Plumage.TSDRReq();
 t.getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
@@ -57,7 +57,7 @@ if (t.TSDRMapIsValid){
 
 Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
 
-#Visual Basic .NET 
+# Visual Basic .NET 
 ```VB
 Dim t As Plumage.TSDRReq = New Plumage.TSDRReq
 t.getTSDRInfo("75181334", "s")   ' get info on application ser. no 75/181,334
@@ -78,7 +78,7 @@ If t.TSDRMapIsValid Then
     Console.WriteLine("Event date: " + most_recent_event("MarkEventDate"))
 End If
 ```
-#C++ .NET 
+# C++ .NET 
 ```C++
 Plumage::TSDRReq^ t =  gcnew Plumage::TSDRReq;
 t->getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
