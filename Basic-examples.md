@@ -16,19 +16,20 @@ A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap co
 ```Python
 from Plumage import plumage
 t = plumage.TSDRReq()
-t.getTSDRInfo("75181334", "s")   # get info on application ser. no 75/181,334
-if t.TSDRMapIsValid:
-   print "Application serial no: ", t.TSDRMap["ApplicationNumber"]
-   print "Trademark text: ", t.TSDRMap["MarkVerbalElementText"]
-   print "Application filing date: ", t.TSDRMap["ApplicationDate"]
-   print "Registration no: ", t.TSDRMap["RegistrationNumber"]
+t.getTSDRInfo("75181334", "r")   # get info on application ser. no 75/181,334
+tsdrdata=t.TSDRData
+if tsdrdata.TSDRMapIsValid:
+   print "Application serial no: ", tsdrdata.TSDRSingle["ApplicationNumber"]
+   print "Trademark text: ", tsdrdata.TSDRSingle["MarkVerbalElementText"]
+   print "Application filing date: ", tsdrdata.TSDRSingle["ApplicationDate"]
+   print "Registration no: ", tsdrdata.TSDRSingle["RegistrationNumber"]
    # Owner info is in most recent (0th) entry in ApplicantList
-   applicant_list = t.TSDRMap["ApplicantList"]
+   applicant_list = tsdrdata.TSDRMulti["ApplicantList"]
    current_owner_info = applicant_list[0]
    print "Owner:", current_owner_info["ApplicantName"]
    print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
    # Get most recent event: 0th entry in event list
-   event_list = t.TSDRMap["MarkEventList"]
+   event_list = tsdrdata.TSDRMulti["MarkEventList"]
    most_recent_event = event_list[0]
    print "Most recent event: ", most_recent_event["MarkEventDescription"]
    print "Event date: ", most_recent_event["MarkEventDate"]
@@ -37,22 +38,22 @@ if t.TSDRMapIsValid:
 ```C#
 Plumage.TSDRReq t = new Plumage.TSDRReq();
 t.getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
-if (t.TSDRMapIsValid){
-    Console.WriteLine("Application serial no: " + t.TSDRMap["ApplicationNumber"]);
-    Console.WriteLine("Trademark text: " + t.TSDRMap["MarkVerbalElementText"]);
-    Console.WriteLine("Application filing date: " + t.TSDRMap["ApplicationDate"]);
-    Console.WriteLine("Registration no: " + t.TSDRMap["RegistrationNumber"]);
+if (t.TSDRData.TSDRMapIsValid){
+    Console.WriteLine("Application serial no: " + t.TSDRData.TSDRSingle["ApplicationNumber"]);
+    Console.WriteLine("Trademark text: " + t.TSDRData.TSDRSingle["MarkVerbalElementText"]);
+    Console.WriteLine("Application filing date: " + t.TSDRData.TSDRSingle["ApplicationDate"]);
+    Console.WriteLine("Registration no: " + t.TSDRData.TSDRSingle["RegistrationNumber"]);
     // Owner info is in most recent (0th) entry in ApplicantList
-    ArrayList applicant_list = (ArrayList)t.TSDRMap["ApplicantList"];
-    Dictionary<string, Object> current_owner_info = (Dictionary<string, Object>)applicant_list[0];
+    List<Dictionary<string, string>> applicant_list = t.TSDRData.TSDRMulti["ApplicantList"];
+    Dictionary<string, string> current_owner_info = applicant_list[0];
     Console.WriteLine("Owner: " + current_owner_info["ApplicantName"]);
     Console.WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
     // Get most recent event: 0th entry in event list
-    ArrayList event_list = (ArrayList)t.TSDRMap["MarkEventList"];
-    Dictionary<string, Object> most_recent_event = (Dictionary<string, Object>)event_list[0];
+    List<Dictionary<string, string>> event_list = t.TSDRData.TSDRMulti["MarkEventList"];
+    Dictionary<string, string> most_recent_event = event_list[0];
     Console.WriteLine("Most recent event: " + most_recent_event["MarkEventDescription"]);
     Console.WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
-}
+    }
 ```
 
 Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
@@ -61,19 +62,19 @@ Although coded in C#, Plumage is a .NET library, and can be invoked from other .
 ```VB
 Dim t As Plumage.TSDRReq = New Plumage.TSDRReq
 t.getTSDRInfo("75181334", "s")   ' get info on application ser. no 75/181,334
-If t.TSDRMapIsValid Then
-    Console.WriteLine("Application serial no: " + t.TSDRMap("ApplicationNumber"))
-    Console.WriteLine("Trademark text: " + t.TSDRMap("MarkVerbalElementText"))
-    Console.WriteLine("Application filing date: " + t.TSDRMap("ApplicationDate"))
-    Console.WriteLine("Registration no: " + t.TSDRMap("RegistrationNumber"))
+If t.TSDRData.TSDRMapIsValid Then
+    Console.WriteLine("Application serial no: " + t.TSDRData.TSDRSingle("ApplicationNumber"))
+    Console.WriteLine("Trademark text: " + t.TSDRData.TSDRSingle("MarkVerbalElementText"))
+    Console.WriteLine("Application filing date: " + t.TSDRData.TSDRSingle("ApplicationDate"))
+    Console.WriteLine("Registration no: " + t.TSDRData.TSDRSingle("RegistrationNumber"))
     ' Owner info is in most recent (0th) entry in ApplicantList
-    Dim applicant_list As ArrayList = t.TSDRMap("ApplicantList")
-    Dim current_owner_info As Dictionary(Of String, Object) = applicant_list(0)
+    Dim applicant_list As List(Of Dictionary(Of String, String)) = t.TSDRData.TSDRMulti("ApplicantList")
+    Dim current_owner_info As Dictionary(Of String, String) = applicant_list(0)
     Console.WriteLine("Owner: " + current_owner_info("ApplicantName"))
     Console.WriteLine("Owner address: " + current_owner_info("ApplicantCombinedAddress"))
     ' Get most recent event: 0th entry in event list
-    Dim event_list As ArrayList = t.TSDRMap("MarkEventList")
-    Dim most_recent_event As Dictionary(Of String, Object) = event_list(0)
+    Dim event_list As List(Of Dictionary(Of String, String)) = t.TSDRData.TSDRMulti("MarkEventList")
+    Dim most_recent_event As Dictionary(Of String, String) = event_list(0)
     Console.WriteLine("Most recent event: " + most_recent_event("MarkEventDescription"))
     Console.WriteLine("Event date: " + most_recent_event("MarkEventDate"))
 End If
@@ -82,22 +83,22 @@ End If
 ```C++
 Plumage::TSDRReq^ t =  gcnew Plumage::TSDRReq;
 t->getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
-if (t->TSDRMapIsValid){
-    Console::WriteLine("Application serial no: " + t->TSDRMap["ApplicationNumber"]);
-    Console::WriteLine("Trademark text: " + t->TSDRMap["MarkVerbalElementText"]);
-    Console::WriteLine("Application filing date: " + t->TSDRMap["ApplicationDate"]);
-    Console::WriteLine("Registration no: " + t->TSDRMap["RegistrationNumber"]);
+if (t->TSDRData->TSDRMapIsValid){
+    Console::WriteLine("Application serial no: " + t->TSDRData->TSDRSingle["ApplicationNumber"]);
+    Console::WriteLine("Trademark text: " + t->TSDRData->TSDRSingle["MarkVerbalElementText"]);
+    Console::WriteLine("Application filing date: " + t->TSDRData->TSDRSingle["ApplicationDate"]);
+    Console::WriteLine("Registration no: " + t->TSDRData->TSDRSingle["RegistrationNumber"]);
     // Owner info is in most recent (0th) entry in ApplicantList
-    ArrayList^ applicant_list = (ArrayList^)(t->TSDRMap["ApplicantList"]);
-    Dictionary<String^, Object^>^ current_owner_info = (Dictionary<String^, Object^>^)applicant_list[0];
+    List<Dictionary<String^, String^>^>^ applicant_list = t->TSDRData->TSDRMulti["ApplicantList"];
+    Dictionary<String^, String^>^ current_owner_info = applicant_list[0];
     Console::WriteLine("Owner: " + current_owner_info["ApplicantName"]);
     Console::WriteLine("Owner address: " + current_owner_info["ApplicantCombinedAddress"]);
     // Get most recent event: 0th entry in event list
-    ArrayList^ event_list = (ArrayList^)(t->TSDRMap["MarkEventList"]);
-    Dictionary<String^, Object^>^ most_recent_event = (Dictionary<String^, Object^>^)event_list[0];
+    List<Dictionary<String^, String^>^>^ event_list = t->TSDRData->TSDRMulti["MarkEventList"];
+    Dictionary<String^, String^>^ most_recent_event = event_list[0];
     Console::WriteLine("Most recent event: " + most_recent_event["MarkEventDescription"]);
     Console::WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
-};
+    };
 ```
 #Sample output
 In each of the above cases, the examples will print the following information (as of August 2014) on U.S. trademark application serial number 75/181,334.
