@@ -10,7 +10,7 @@ In Plumage-py `TSDRSingle` is implemented as a Python ``dict``.  In Plumage-dotn
 # `TSDRMulti`
 `TSDRMulti` is a set of ''lists'' of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in ``TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and the applicant (where there is more than one, or where it changes over time).
 
-In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`.  Each entry in the `List` is of type `Dictionary<string, string>`.
+In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`, i.e. each entry in the `List` is of type `Dictionary<string, string>`.
 
 # Examples
 The example below (in Python and multiple .NET languages) illustrate the extraction and display of data from both both `TSDRSingle` and `TSDRMulti`.  It displays several pieces of non-recurring data (such as the application and registration numbers and dates) from `TSDRSingle`.  For recurring data, in `TSDRMulti`, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
@@ -105,7 +105,7 @@ if (t->TSDRData->TSDRMapIsValid){
     Console::WriteLine("Event date: " + most_recent_event["MarkEventDate"]);
     };
 ```
-#Sample output
+# Sample output
 In each of the above cases, the examples will print the following information (as of August 2014) on U.S. trademark application serial number 75/181,334.
 ````
 Application serial no:  75181334
@@ -117,7 +117,7 @@ Owner address:  Room 537/538, The Linen Hall//London//W1R 5TB/GB
 Most recent event:  CANCELLED SEC. 8 (6-YR)
 Event date:  2009-02-07-05:00
 ````
-#Querying by registration number
+# Querying by registration number
 In the examples show above, the application has matured to registration, and therefore has a ''registration number'' (2,564,831) in addition to its ''application serial number'' (75/181,334).  So in this case, the same date would have been displayed if the `getTSDRInfo` call had requested data for registration no. 2,564,831 instead of for application serial no. 75/181,334.
 
 Python:
@@ -137,7 +137,7 @@ C++ .NET:
 t->getTSDRInfo("2564831", "r");  // get info on reg. no 2,564,831
 ```
 Note the second parameter has changed from "s" (indicating a serial number) to "r" (indicating a registration number).
-#Multiple queries
+# Multiple queries
 A single `TSDRReq` object may be reused to successively query TSDR, as shown in the following example (Python), which displays the text of five trademarks, fetched by application number.
 ```Python
 t = plumage.TSDRReq()
@@ -156,7 +156,7 @@ INQUISITION
 ````
 If making a large number of TSDR queries, please insert a short pause between queries, to avoid hammering the TSDR server.   The PTO [advises](https://tsdr.uspto.gov/faqview): "In order to maintain general availability of USPTO information and services provided on the Internet, any activity or operation by a third party that has the potential to cause a denial or diminution (decrease) of services to other customers, whether generated automatically or manually, will result in the Office denying or limiting access to the Office Internet resources to that third party."
 
-#Additional features
+# Additional features
 
 For simply accessing TSDR status information, the use described above is all that is generally required.  However, Plumage provides additional information and options. These include:
 
