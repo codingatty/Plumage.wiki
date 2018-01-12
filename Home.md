@@ -22,4 +22,4 @@ Table of contents
 
 Licensing
 =========
-Plumage is open source, licensed under [ASL V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code) and [CC BY-SA 3.0](http://creativecommons.org/licenses/by-sa/3.0/) (documentation).  See [[License Information]] for details.
+Plumage is open source, licensed under the [Apache Software License V2.0](http://www.apache.org/licenses/LICENSE-2.0) (code) and the [Creative Commons Attribution-ShareAlike License 3.0](http://creativecommons.org/licenses/by-sa/3.0/) (documentation).  See [[License Information]] for details.
