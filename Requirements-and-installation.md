@@ -23,48 +23,15 @@ To install Plumage-py:
     * `plumage.py`
     * `ST66.xsl`
     * `ST96.xsl`
-    * `sn76044902.zip` (optional; used to validate the installation)
-
-4. To confirm Plumage is correctly installed, you can execute plumage.py from a command prompt.  It should produce a display similar to the following:
-
-```
-Plumage self-test beginning...
-PASS  Test: XML expected size
-PASS  Test: Expected XML content
-PASS  Test: Thumbnail image consistent with JPEG format
-PASS  Test: Full image consistent with PNG format
-PASS  Test: CSV expected number of rows
-PASS  Test: Serial number as expected
-PASS  Test: Application date as expected
-PASS  Test: Raw application date consistent with truncated application date
-PASS  Test: Registration number as expected
-PASS  Test: Registration date as expected
-PASS  Test: Raw registration date consistent with truncated registration date
-PASS  Test: Trademark text as expected
-PASS  Test: Trademark status as expected
-PASS  Test: Status date as expected
-PASS  Test: Raw status date consistent with truncated status date
-PASS  Test: Trademark owner as expected
-PASS  Test: Applicant found correctly
-PASS  Test: Assignor name as expected
-PASS  Test: Assignment URL as expected
-PASS  Test: Assignment found correctly
-self-test ended; 20 tests passed, 0 tests failed
-```
-
-
  
 ## Plumage-dotnet
 To install Plumage-dotnet from source:
 
 1. In Visual Studio, create a **Library** project named `Plumage`.
-
 2. Add the files `TSDRReq.cs`, `ST66.xsl` and `ST96.xsl`.
-
 3. In Visual Studio, open `TSDRReq.cs` and add the files `ST66.xsl` and `ST96.xsl` as resources; save.
-
 4. Compile.
 
 Use the resulting DLL as you would any other.
 
-If you do not wish to compile from source, you can download a `.dll` file of the most current release from the [Plumage-dotnet releases page](https://github.com/codingatty/Plumage-dotnet/releases). The DLLs posted there include the release number (e.g., `Plumage-1.1.0.dll`); rename to `Plumage.dll`.
+If you do not wish to compile from source, you can download a `.dll` file of the most current release from the [Plumage-dotnet releases page](https://github.com/codingatty/Plumage-dotnet/releases). The DLLs posted there include the release number (e.g., `Plumage-1.2.0.dll`); rename to `Plumage.dll`.
