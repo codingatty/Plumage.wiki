@@ -10,6 +10,8 @@ In Plumage-py `TSDRSingle` is implemented as a Python ``dict``.  In Plumage-dotn
 # `TSDRMulti`
 `TSDRMulti` is a set of ''lists'' of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in ``TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and the applicant (where there is more than one, or where it changes over time).
 
+For example, For example, `TSDRMulti["EventList"]` is a list of events associated with the application. `TSDRMulti["EventList"][0]` is the entry describing the first event in the list (the most recent, as the PTO currently orders the entries). `TSDRMulti["EventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
+
 In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`, i.e. each entry in the `List` is of type `Dictionary<string, string>`.
 
 # Examples
