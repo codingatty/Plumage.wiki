@@ -1,18 +1,23 @@
-These examples illustrate basic use of Plumage to retrieve status information on a trademark application.  The example calls `getTSDRInfo` to get TSDR information on application number 75/181,334.  The boolean flag  ``TSDRMapIsValid`` can be queried to ensure that the TSDR call completed successfully.  
+These examples illustrate basic use of Plumage to retrieve status information on a trademark application.  The example calls `getTSDRInfo` to get TSDR information on application number 75/181,334.  The status information is stored in a `TSDRData` object. Within the `TSDRData` object, The boolean flag  `TSDRMapIsValid` can be queried to ensure that the TSDR call completed successfully.  
 
-`TSDRMap` is a mapping of the TSDR data returned.  In Plumage-py it is implemented as a dictionary.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, Object>`.   `TSDRMap` keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  Values are either strings, for non-recurring data (such as  application number, registration date, etc.); or lists, for recurring (or potentially recurring) data (such as events in the application prosecution history, ownership at various stages of prosecution, or assignments of the application).
+The `TSDRData` object contains two mappings of the TSDR data returned: `TSDRSingle` and `TSDRMulti`. 
 
-In Plumage-py non-recurring data is represented as the type ``string``. In Plumage-dotnet, its is also ``string``, but stored as ``Object`` (because TSDRMap values may be either strings of non-recurring data or lists of  recurring data).
+# `TSDRSingle`
+`TSDRSingle` is a mapping of single-valued attributes of the mark. Examples of this are the mark's application number, or its registration date. There is only one such value for each mark, and each is accessed by the key associated with the field. For example, `TSDRSingle["ApplicationNumber"]` addresses the mark's application number. The keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  The values are strings (even if the value is entirely numeric, such as the application number).
 
-In Plumage-py, recurring data is represented as a Python ``list``.  Each entry in the list is a dictionary whose keys and data are each strings.  In Plumage-dotnet, recurring data is represented as type ``ArrayList``.  Each entry in the ``ArrayList`` is of type ``Dictionary<string, Object>``, whose keys and data are each ``string``s.
+In Plumage-py `TSDRSingle` is implemented as a Python ``dict``.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, string>`.
 
-Entries for recurring and non-recurring data can be distinguished by key name. All keys for recurring data end in "List" (e.g., ``MarkEventList``, ``ApplicantList``, ``AssignmentList``). No keys for non-recurring data end in "List".
+# `TSDRMulti`
+`TSDRMulti` is a set of ''lists'' of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in ``TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and the applicant (where there is more than one, or where it changes over time).
 
-The example below (in Python and multiple .NET languages) illustrate the extraction and display of both non-recurring and recurring data.  It displays several pieces of non-recurring data (such as the application and registration numbers and dates).  For recurring data, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
+In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`.  Each entry in the `List` is of type `Dictionary<string, string>`.
 
-A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
+# Examples
+The example below (in Python and multiple .NET languages) illustrate the extraction and display of data from both both `TSDRSingle` and `TSDRMulti`.  It displays several pieces of non-recurring data (such as the application and registration numbers and dates) from `TSDRSingle`.  For recurring data, in `TSDRMulti`, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
 
-# Python 
+A complete list of elements returned in the `TSDRData` object can be found in [[TSDRData contents]].
+
+## Python 
 ```Python
 from Plumage import plumage
 t = plumage.TSDRReq()
@@ -34,7 +39,7 @@ if tsdrdata.TSDRMapIsValid:
    print "Most recent event: ", most_recent_event["MarkEventDescription"]
    print "Event date: ", most_recent_event["MarkEventDate"]
 ```
-# C# 
+## C# 
 ```C#
 Plumage.TSDRReq t = new Plumage.TSDRReq();
 t.getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
@@ -58,7 +63,7 @@ if (t.TSDRData.TSDRMapIsValid){
 
 Although coded in C#, Plumage is a .NET library, and can be invoked from other .NET languages, *e.g.* Visual Basic .NET and C++ .NET.  (Note, I learned just enough VB and C++ to write and test these examples; they are likely not idiomatic code.)
 
-# Visual Basic .NET 
+## Visual Basic .NET 
 ```VB
 Dim t As Plumage.TSDRReq = New Plumage.TSDRReq
 t.getTSDRInfo("75181334", "s")   ' get info on application ser. no 75/181,334
@@ -79,7 +84,7 @@ If t.TSDRData.TSDRMapIsValid Then
     Console.WriteLine("Event date: " + most_recent_event("MarkEventDate"))
 End If
 ```
-# C++ .NET 
+## C++ .NET 
 ```C++
 Plumage::TSDRReq^ t =  gcnew Plumage::TSDRReq;
 t->getTSDRInfo("75181334", "s");  // get info on application ser. no 75/181,334
