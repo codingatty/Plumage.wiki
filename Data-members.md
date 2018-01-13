@@ -1,34 +1,35 @@
 The TSDRReq contains a number of members, which are populated after a call to one or more methods (usually the `getTSDRInfo` method). The most useful of these is the `TSDRData` object, which contains status information for the trademark application that was the subject of the `getTSDRInfo`. Other data members give access to additional data, such as trademark images, the PTO-supplied zip and XML files, and other data as documented below. Some of these members may not be set if you use methods other than `getTSDRInfo` (i.e. using only a subset of the `getXMLData`, `getCSVData` and `getTSDRMap` methods), or if the ZIP format is not used (for example, images are provided only in the ZIP files). If invoking the stages individually, see the documentation for those methods in the section [[Methods]] for information on which stages set which members.
 
 # The `TSDRData` object
-The `TSDRData` object is usually the only object that will be referenced. It contains the following members:
+The `TSDRData` object is usually the only object that will be referenced. It contains status information in `TSDRSingle` and `TSDRMulti` in the form of dictionaries whose keys generally correspond to the XML tags used by the PTO. Full documentation of their contents is in [[TSDRData contents]]. It includes the following members:
 
 ## `TSDRMapIsValid`
-`TSDRMapIsValid` is a boolean value that indicates whether the status data in `TSDRSingle` and `TSDRMulti` have been set.
+`TSDRMapIsValid` is a boolean value that indicates whether the status data in `TSDRSigle` and `TSDRMulti` have been set.
 
 ## `TSDRSingle`
+`TSDRSingle` is a dictionary that holds single-valued information regarding the trademark application. This refers to data that has only one value; for example the application number, or the registration date. Each such value is accessed by the key associated with the field. For example, `TSDRSingle["ApplicationNumber"]` addresses the mark's application number. The keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself). The values are strings (even if the value is entirely numeric, such as the application number).
+
+In Plumage-py `TSDRSingle` is implemented as a Python `dict`. In `Plumage-dotnet` (C#), it is implemented as `Dictionary<string, string>`.
 
 ## `TSDRMulti`
+`TSDRMulti` is used where the data associated with a mark is capable of having multiple values. An example is the events in the trademark's prosecution history. There are usually several possible events associated with a trademark application, from the initial filing, possible office actions and responses, registration, cancellation, etc.
 
+`TSDRMulti` is a dictionary of lists. A key (e.g. `MarkEventList`) is used to access a list of items (e.g., a list of events). Each element in the list is itself a dictionary that describes the particular item (e.g. a particular event). The elements are ordered in the same order as presented by the PTO in its XML file.
 
-Plumage by default provides the following members in the `TSDRReq` object, the most useful of which is `TSDRMap`, as shown in [[Basic examples]].  
-For most applications, the only member that will be used is `TSDRMap`.
+For example:
+* `TSDRMulti["MarkEventList"]` is a list of events associated with the application.
+* `TSDRMulti["MarkEventList"][0]` is the entry describing the first event (the most recent, as the PTO currently orders the entries) in that list.
+* `TSDRMulti["MarkEventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
 
-##`TSDRMap`
-`TSDRMap` is a mapping of the TSDR data provided by the PTO, derived from `CSVData`.  For most applications, this is likely the only member that will be used.
+In Plumage-py, `TSDRMulti` is represented as a `dict`. Each entry in the `dict` is a `list`. Each entry in the list is a `dict` whose keys and data are each `string`s. 
 
-`TSDRMap` keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  Values are either strings, for non-recurring data (such as  application number, registration date, etc.); or lists, for recurring (or potentially recurring) data (such as events in the application prosecution history, ownership at various stages of prosecution, or assignments of the application).
+In Plumage-dotnet, `TSDRMulti` is represented as type `Dictionary<string, List<Dictionary<string, string>>>`. Each entry in the `Dictionary` is represented as type `List<Dictionary<string, string>>`; and each entry in the `List` is of type `Dictionary<string, string>`. 
 
-In Plumage-py, `TSDRMap` is implemented as a dictionary.  Non-recurring data is represented as a ``string``.  Recurring data is represented as a Python ``list``.  Each entry in the list is a dictionary whose keys and data are each strings. 
-
-In Plumage-dotnet (C#), `TSDRMap`  is implemented as type `Dictionary<string, Object>`.  Non-recurring data is
-a  ``string``, but stored as ``Object`` (because TSDRMap values may be either strings of non-recurring data or lists of recurring data).   Recurring data is represented as type ``ArrayList``.  Each entry in the ``ArrayList`` is of type ``Dictionary<string, Object>``, whose keys and data are each ``string``s.
-
-Entries for recurring and non-recurring data can be distinguished by key name. All keys for recurring data end in the characters "List" (e.g., ``MarkEventList``, ``ApplicantList``, ``AssignmentList``). No keys for non-recurring data end in "List".
+All keys for recurring data end in the characters "List" (e.g., ``MarkEventList``, ``ApplicantList``, ``AssignmentList``). No keys for non-recurring data `TSDRSingle` end in "List".
 
 If this explanation sounds a little obtuse, take a look at the [[Basic examples]]; in practice it's pretty straightforward.
 
-A complete list of elements returned in ``TSDRMap`` can be found in [[TSDRMap contents]].
+A complete list of elements returned in ``TSDRData`` can be found in [[TSDRData contents]].
 
 ##`XMLData`
 The `XMLData` member is a string containing the XML data retrieved from TSDR (directly or as encapsulated in a ZIP file).  It is the initial data obtained from the PTO.
