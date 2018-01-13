@@ -8,14 +8,16 @@ The `TSDRData` object contains two mappings of the TSDR data returned: `TSDRSing
 In Plumage-py `TSDRSingle` is implemented as a Python `dict`.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, string>`.
 
 # `TSDRMulti`
-`TSDRMulti` is a set of _lists_ of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life, it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in `TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and applicants (where there is more than one applicant, or where the applicant changes over time).
+`TSDRMulti` is a set of _lists_ of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life, it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `MarkEventList`) in `TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and applicants (where there is more than one applicant, or where the applicant changes over time).
 
 For example:
-* `TSDRMulti["EventList"]` is a list of events associated with the application.
-* `TSDRMulti["EventList"][0]` is the entry describing the first event (the most recent, as the PTO currently orders the entries) in that list.
-* `TSDRMulti["EventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
+* `TSDRMulti["MarkEventList"]` is a list of events associated with the application.
+* `TSDRMulti["MarkEventList"][0]` is the entry describing the first event (the most recent, as the PTO currently orders the entries) in that list.
+* `TSDRMulti["MarkEventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
 
-In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`, i.e. each entry in the `List` is of type `Dictionary<string, string>`.
+In Plumage-py, `TSDRMulti` is represented as a `dict`. Each entry in the `dict` is a `list`. Each entry in the list is a `dict` whose keys and data are each `string`s. 
+
+In Plumage-dotnet, `TSDRMulti` is represented as type `Dictionary<string, List<Dictionary<string, string>>>`. Each entry in the `Dictionary` is represented as type `List<Dictionary<string, string>>`; and each entry in the `List` is of type `Dictionary<string, string>`. 
 
 # Examples
 The example below (in Python and multiple .NET languages) illustrate the retrieval and display of data from both both `TSDRSingle` and `TSDRMulti`.  It displays several pieces of single-valued data (such as the application and registration numbers and dates) from `TSDRSingle`.  For multi-valued data in `TSDRMulti`, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
