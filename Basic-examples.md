@@ -5,17 +5,20 @@ The `TSDRData` object contains two mappings of the TSDR data returned: `TSDRSing
 # `TSDRSingle`
 `TSDRSingle` is a mapping of single-valued attributes of the mark. Examples of this are the mark's application number, or its registration date. There is only one such value for each mark, and each is accessed by the key associated with the field. For example, `TSDRSingle["ApplicationNumber"]` addresses the mark's application number. The keys typically correspond to the attribute names in the XML data provided by TSDR (which may vary from the labels displayed on TSDR itself).  The values are strings (even if the value is entirely numeric, such as the application number).
 
-In Plumage-py `TSDRSingle` is implemented as a Python ``dict``.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, string>`.
+In Plumage-py `TSDRSingle` is implemented as a Python `dict`.  In Plumage-dotnet (C#), it is implemented as `Dictionary<string, string>`.
 
 # `TSDRMulti`
-`TSDRMulti` is a set of ''lists'' of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in ``TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and the applicant (where there is more than one, or where it changes over time).
+`TSDRMulti` is a set of _lists_ of mappings, where multiple values are applicable, for recurring or potentially recurring data. For example, in the course of a trademark application's life, it has multiple prosecution events: the application is entered into the PTO's system; it is assigned to an examiner; it may have one or more office actions, and the applicant may make one or more amendments or other replies. Each of these is an "event" and reported as an entry in a list (in the case of an event, the `EventList`) in `TSDRMulti`. Other multi-valued data are assignments (where ownership or other interest in a mark is transferred from one party to another) and applicants (where there is more than one applicant, or where the applicant changes over time).
 
-For example, For example, `TSDRMulti["EventList"]` is a list of events associated with the application. `TSDRMulti["EventList"][0]` is the entry describing the first event in the list (the most recent, as the PTO currently orders the entries). `TSDRMulti["EventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
+For example:
+* `TSDRMulti["EventList"]` is a list of events associated with the application.
+* `TSDRMulti["EventList"][0]` is the entry describing the first event (the most recent, as the PTO currently orders the entries) in that list.
+* `TSDRMulti["EventList"][0]["MarkEventDescription"]` is a description of that event (e.g., immediately after a mark is published for opposition, this text will be "PUBLISHED FOR OPPOSITION").
 
 In Plumage-py, `TSDRMulti` is represented as a Python ``list``.  Each entry in the list is a ``dict`` whose keys and data are each strings.  In Plumage-dotnet, `TSDRMulti` is represented as type `List<Dictionary<string, string>>`, i.e. each entry in the `List` is of type `Dictionary<string, string>`.
 
 # Examples
-The example below (in Python and multiple .NET languages) illustrate the extraction and display of data from both both `TSDRSingle` and `TSDRMulti`.  It displays several pieces of non-recurring data (such as the application and registration numbers and dates) from `TSDRSingle`.  For recurring data, in `TSDRMulti`, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
+The example below (in Python and multiple .NET languages) illustrate the retrieval and display of data from both both `TSDRSingle` and `TSDRMulti`.  It displays several pieces of single-valued data (such as the application and registration numbers and dates) from `TSDRSingle`.  For multi-valued data in `TSDRMulti`, it selects the most recent (first-listed) entries in ``ApplicantList`` and ``MarkEventList``, and displays owner and status information for those entries, respectively.
 
 A complete list of elements returned in the `TSDRData` object can be found in [[TSDRData contents]].
 
