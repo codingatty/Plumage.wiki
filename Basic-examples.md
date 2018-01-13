@@ -159,7 +159,7 @@ ZA
 SPANISH
 INQUISITION
 ````
-If making a large number of TSDR queries, please insert a short pause between queries, to avoid hammering the TSDR server.   The PTO [advises](https://tsdr.uspto.gov/faqview): "In order to maintain general availability of USPTO information and services provided on the Internet, any activity or operation by a third party that has the potential to cause a denial or diminution (decrease) of services to other customers, whether generated automatically or manually, will result in the Office denying or limiting access to the Office Internet resources to that third party."
+If making a large number of TSDR queries, please insert a short pause between queries, to avoid hammering the TSDR server.   The PTO [advises](https://tsdr.uspto.gov/faqview) ("Does TSDR limit downloads?"): "In order to maintain general availability of USPTO information and services provided on the Internet, any activity or operation by a third party that has the potential to cause a denial or diminution (decrease) of services to other customers, whether generated automatically or manually, will result in the Office denying or limiting access to the Office Internet resources to that third party."
 
 # Additional features
 
