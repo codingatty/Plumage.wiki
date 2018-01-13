@@ -1,5 +1,17 @@
-Plumage by default provides the following members in the `TSDRReq` object, the most useful of which is `TSDRMap`, as shown in [[Basic examples]].  Some of these members may not be set if departing from the use described at [[Basic examples]], particularly if not obtaining data in ZIP format, or if not invoking all three stages (the `getXMLData`, `getCSVData` and `getTSDRMap` methods).  If invoking the stages individually, see the documentation for those methods in the section [[Methods]] for information on which stages set which members.
+The TSDRReq contains a number of members, which are populated after a call to one or more methods (usually the `getTSDRInfo` method). The most useful of these is the `TSDRData` object, which contains status information for the trademark application that was the subject of the `getTSDRInfo`. Other data members give access to additional data, such as trademark images, the PTO-supplied zip and XML files, and other data as documented below. Some of these members may not be set if you use methods other than `getTSDRInfo` (i.e. using only a subset of the `getXMLData`, `getCSVData` and `getTSDRMap` methods), or if the ZIP format is not used (for example, images are provided only in the ZIP files). If invoking the stages individually, see the documentation for those methods in the section [[Methods]] for information on which stages set which members.
 
+# The `TSDRData` object
+The `TSDRData` object is usually the only object that will be referenced. It contains the following members:
+
+## `TSDRMapIsValid`
+`TSDRMapIsValid` is a boolean value that indicates whether the status data in `TSDRSingle` and `TSDRMulti` have been set.
+
+## `TSDRSingle`
+
+## `TSDRMulti`
+
+
+Plumage by default provides the following members in the `TSDRReq` object, the most useful of which is `TSDRMap`, as shown in [[Basic examples]].  
 For most applications, the only member that will be used is `TSDRMap`.
 
 ##`TSDRMap`
