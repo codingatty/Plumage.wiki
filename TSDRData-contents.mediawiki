@@ -1,4 +1,4 @@
-**_Under construction; this still represents the V1.1.0 format_**
+'''''Under construction; this still represents the V1.1.0 format'''''
 ==Introduction==
 ===Basics===
 The <code>TSDRMap</code> is a dictionary containing a series of attributes of the requested trademark application or registration.  Most of the entries are simple strings. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
