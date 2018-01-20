@@ -1,5 +1,5 @@
-'''''Under construction; this still represents the V1.1.0 format'''''
-<div class="toclimit-2">__TOC__</div>
+'''''Under construction'''''
+<div class="toclimit-3">__TOC__</div>
 ==Introduction==
 ===Basics===
 The <code>TSDRData</code> object contains two dictionaries: <code>TSDRSingle</code> and <code>TSDRMulti</code>, which contain attributes of the requested trademark application or registration.  <code>TSDRSingle</code> is used for those data elements that can be represented as a simple string. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
