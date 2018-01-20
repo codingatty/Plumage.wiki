@@ -2,7 +2,9 @@
 <div class="toclimit-3">__TOC__</div>
 ==Introduction==
 ===Basics===
-The <code>TSDRData</code> object contains two dictionaries: <code>TSDRSingle</code> and <code>TSDRMulti</code>, which contain attributes of the requested trademark application or registration.  <code>TSDRSingle</code> is used for those data elements that can be represented as a simple string. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
+The <code>TSDRData</code> object contains two dictionaries: <code>TSDRSingle</code> and <code>TSDRMulti</code>, which contain attributes of the requested trademark application or registration.  
+
+<code>TSDRSingle</code> is used for those data elements that can be represented as a simple string. For example, for the key <code>ApplicationNumber</code>, the value is an eight-character string that represents the application number, e.g. "86799303".
 
 <code>TSDRMulti</code> is used for those data elements that occur more than once, and so cannot be represented as a single string.  In these cases, the entry is a list, and each item in the list is itself a dictionary. For example, during the course of a trademark application it will have many events: the initial application, perhaps multiple office actions, publication, registration, renewals, etc. These are represented by a list of Mark Events. The <code>TSDRMulti</code> entry with the key <code>MarkEventList</code> is a list of dictionaries, each one of which corresponds to a single Mark Event. For example, there will generally be an element in the list representing the initial application. That element will be represented by a dictionary; and in that dictionary, the entry with the key <code>MarkEventDescription</code> will be something like "NEW APPLICATION ENTERED IN TRAM" (the PTO's use of the acronym "TRAM" here refers to the PTO's Trademark Reporting and Monitoring system).
 
@@ -54,6 +56,9 @@ In the tables below, the following information is presented:
 
 ==TSDRDataSingle==
 This section describes content where there is one unique value for a particular trademark application (such as the application number, for example). Data that is reported as a list (mark events, applicants and assignments) are set out under "TSDRDataMulti" below). For convenience, the data is broken out by what type of information is provided.
+
+In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</code>.  In Plumage-dotnet (C#), it is implemented as <code>Dictionary<string, string></code>.
+
 
 ===Basic Data===
 ====ApplicationNumber====
