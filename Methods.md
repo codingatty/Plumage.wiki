@@ -24,7 +24,7 @@ If _tmtype_ is omitted (or `None`/`null`), _identifier_ is the pathname of a loc
 
 `getTSDRInfo` is the standard way of using Plumage, and will nearly always be the only method you will need to call after creating the `TSDRReq` object.
 
-`getTSDRInfo` is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRMap` methods.  It sets each of the members listed in the descriptions for those methods.  If you have some unusual processing requirements, you may wish to call the methods individually; for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  You may also want to use the individual methods if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  
+`getTSDRInfo` is the equivalent of successive calls to the `getXMLData`, `getCSVData` and `getTSDRData` methods.  It sets each of the members listed in the descriptions for those methods.  If you have some unusual processing requirements, you may wish to call the methods individually; for example, if you only need the result from a particular method (i.e., just the XML or CSV data).  You may also want to use the individual methods if you are providing your own data rather than fetching from the PTO, or modifying data from the PTO between steps.  
 
 If you are using Plumage other than through `getTSDRInfo`, be aware that additional errors may result; see [[Errors and exceptions]].
 
@@ -63,25 +63,25 @@ Members set:
 * `t.CSVData`
 * `t.CSVDataIsValid`
 
-## `getTSDRMap`
-`t.getTSDRMap`()  
-Refactor key/data pairs in `t.CSVData` into dictionary `t.TSDRMap`.  
+## `getTSDRData`
+`t.getTSDRData`()  
+Refactor key/data pairs in `t.CSVData` into a `TSDRData` object containing the dictionaries `t.TSDRData.TSDRSingle` and `t.TSDRData.TSDRMulti`.  
 
-See [[Data members]] for detail on the structure of `t.TSDRMap`, and [[TSDRMap contents]] for a list of its elements.
+See [[Data members]] for detail on the structure of `t.TSDRData`, and [[TSDRData contents]] for a list of its elements.
 
 `getCSVData` must be successfully invoked before using this method.
 
 ## `resetXMLData`
 `t.resetXMLData`()  
-Clear `t.XMLData` and all other data obtained via `getXMLData`, and invoke `resetCSVData` (and indirectly, `resetTSDRMap`) to clear data derived from `t.XMLData`.
+Clear `t.XMLData` and all other data obtained via `getXMLData`, and invoke `resetCSVData` (and indirectly, `resetTSDRData`) to clear data derived from `t.XMLData`.
 
 ## `resetCSVData`
 `t.resetCSVData`()  
-Clear `t.CSVData` and invoke `resetTSDRMap` to clear data derived from `t.CSVData`.
+Clear `t.CSVData` and invoke `resetTSDRData` to clear data derived from `t.CSVData`.
 
-## `resetTSDRMap`
-`t.resetTSDRMap`()  
-Clear `t.TSDRMap`.
+## `resetTSDRData`
+`t.resetTSDRData`()  
+Clear `t.TSDRData`.
 
 ## `setPTOFormat`
 `t.setPTOFormat`(_format_)  
