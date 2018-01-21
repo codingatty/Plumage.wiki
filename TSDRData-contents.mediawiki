@@ -34,9 +34,9 @@ Currently, Plumage reports three types of list data:
 
 ===Data representation===
 In almost every case, data is returned in exactly the same format as provided by the PTO. For example, an application number is an eight-digit string such as "86799303", even though PTO documents may refer to it as "86/799,303" (meaning series 86, application serial no. 799,303). However, Plumage also provides what I call "convenience values" that are derived from values provided by the PTO as a convenience to the programmer.  These are primarily used for dates and addresses. In addition, Plumage generates diagnostic data about the execution of Plumage itself for use in debugging (see "Diagnostic Data", below).
-====Dates====
+;Dates
 The PTO provides several dates in a format that includes a time of day, usually one that has no significance (almost always being "04:00" or "05:00"). For example, the application date may be provided in the form "2015-10-26-04:00", and the key <code>ApplicationDate</code> will have a value "2015-10-26-04:00". However, because most programs will want to ignore the superfluous "-04:00", the key <code>ApplicationDateTruncated</code> is also provided, having a value "2015-10-26". Most applications will probably want to use the truncated form.
-====Addresses====
+;Addresses
 The PTO reports address information as several discrete pieces of information. For instance, the address of the correspondent is reported as six separate items: two lines of address (<code>CorrespondentAddressLine01</code>, usually a street address, e.g., "1234&nbsp;Gladys Ave.", or a post office box; and <code>CorrespondentAddressLine02</code> usually blank, but potentially including floor or suite information); a city (<code>CorrespondentAddressCity</code>); a geographic region (<code>CorrespondentAddressGeoRegion</code>, usually a state or province); a postal code (<code>CorrespondentPostalCode</code>, generally a ZIP code); and a country (<code>CorrespondentCountryCode</code>). If a program wants to check to see if the address has changed, it would need to check six separate fields so see whether ''any'' of them have changed. 
 
 To simplify this, Plumage provides a "combined address" (e.g. <code>CorrespondentCombinedAddress</code>) that consists of all of these fields concatenated, separated by a '/'; for example: "1234&nbsp;Gladys Ave.//Lakewood/Ohio/44107-2510/US". A program monitoring for changes to the address can simply check the <code>CorrespondentCombinedAddress</code> field rather than each of its individual constituents. 
@@ -61,7 +61,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 
 
 ===Basic Data===
-====ApplicationNumber====
+;ApplicationNumber
 {|
 |-
 | Plumage key || <code>ApplicationNumber</code>
@@ -72,7 +72,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || US Serial Number
 |}
-====ApplicationDate====
+;ApplicationDate
 {|
 |-
 | Plumage key || <code>ApplicationDate</code>
@@ -83,7 +83,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Application Filing Date
 |}
-====ApplicationDateTruncated====
+;ApplicationDateTruncated
 {|
 |-
 | Plumage key || <code>ApplicationDateTruncated</code>
@@ -94,7 +94,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Application Filing Date
 |}
-====RegistrationNumber====
+;RegistrationNumber
 {|
 |-
 | Plumage key || <code>RegistrationNumber</code>
@@ -105,7 +105,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || US Registration Number
 |}
-====RegistrationDate====
+;RegistrationDate
 {|
 |-
 | Plumage key || <code>RegistrationDate</code>
@@ -116,7 +116,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Registration Date
 |}
-====RegistrationDateTruncated====
+;RegistrationDateTruncated
 {|
 |-
 | Plumage key || <code>RegistrationDateTruncated</code>
@@ -127,7 +127,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Registration Date
 |}
-====MarkCurrentStatusDate====
+;MarkCurrentStatusDate
 {|
 |-
 | Plumage key || <code>MarkCurrentStatusDate</code>
@@ -138,7 +138,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Status Date
 |}
-====MarkCurrentStatusDateTruncated====
+;MarkCurrentStatusDateTruncated
 {|
 |-
 | Plumage key || <code>MarkCurrentStatusDateTruncated</code>
@@ -149,7 +149,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Status Date
 |}
-====MarkCurrentStatusExternalDescriptionText====
+;MarkCurrentStatusExternalDescriptionText
 {|
 |-
 | Plumage key || <code>MarkCurrentStatusExternalDescriptionText</code>
@@ -160,7 +160,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Status
 |}
-====MarkVerbalElementText====
+;MarkVerbalElementText
 {|
 |-
 | Plumage key || <code>MarkVerbalElementText</code>
@@ -171,7 +171,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Mark
 |}
-====PublicationDate====
+;PublicationDate
 {|
 |-
 | Plumage key || <code>PublicationDate</code>
@@ -182,7 +182,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Publication Date
 |}
-====PublicationDateTruncated====
+;PublicationDateTruncated
 {|
 |-
 | Plumage key || <code>PublicationDateTruncated</code>
@@ -193,7 +193,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Publication Date
 |}
-====RegisterCategory====
+;RegisterCategory
 {|
 |-
 | Plumage key || <code>RegisterCategory</code>
@@ -206,7 +206,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | Notes || In ST.66, the PTO reports this as "''Principal''" or "Supplemental". In ST.96, the PTO reports this as "''Primary''" or "Supplemental". Regardless of source, Plumage reports this as "Principal" or "Supplemental", using the statutory terminology. 15 U.S.C. §§ [https://www.law.cornell.edu/uscode/text/15/1051 1051], [https://www.law.cornell.edu/uscode/text/15/1091 1091].
 |}
-====RenewalDate====
+;RenewalDate
 {|
 |-
 | Plumage key || <code>RenewalDate</code>
@@ -217,7 +217,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
-====RenewalDateTruncated====
+;RenewalDateTruncated
 {|
 |-
 | Plumage key || <code>RenewalDateTruncated</code>
@@ -228,7 +228,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Renewal Date (section "'''Maintenance Filings or Post Registration Information'''")
 |}
-====InternationalApplicationNumber====
+;InternationalApplicationNumber
 {|
 |-
 | Plumage key || <code>InternationalApplicationNumber</code>
@@ -239,7 +239,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || International Application(s)/Registration(s) Based on this Property (section "'''Related Properties Information'''")
 |}
-====InternationalRegistrationNumber====
+;InternationalRegistrationNumber
 {|
 |-
 | Plumage key || <code>InternationalRegistrationNumber</code>
@@ -251,7 +251,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 | TSDR field label || International Registration Number (section "'''Related Properties Information'''")
 |}
 ===Office Data===
-====LawOfficeAssignedText====
+;LawOfficeAssignedText
 {|
 |-
 | Plumage key || <code>LawOfficeAssignedText</code>
@@ -262,7 +262,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Law Office Assigned (section "'''TM Staff and Location Information'''")
 |}
-====CurrentLocationText====
+;CurrentLocationText
 {|
 |-
 | Plumage key || <code>CurrentLocationText</code>
@@ -273,7 +273,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Current Location (section "'''TM Staff and Location Information'''")
 |}
-====CurrentLocationCode====
+;CurrentLocationCode
 {|
 |-
 | Plumage key || <code>CurrentLocationCode</code>
@@ -284,7 +284,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || N/A
 |}
-====CurrentLocationDate====
+;CurrentLocationDate
 {|
 |-
 | Plumage key || <code>CurrentLocationDate</code>
@@ -295,7 +295,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Date in Location (section "'''TM Staff and Location Information'''")
 |}
-====CurrentLocationDateTruncated====
+;CurrentLocationDateTruncated
 {|
 |-
 | Plumage key || <code>CurrentLocationDateTruncated</code>
@@ -306,7 +306,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Date in Location (section "'''TM Staff and Location Information'''")
 |}
-====StaffName====
+;StaffName
 {|
 |-
 | Plumage key || <code>StaffName</code>
@@ -317,7 +317,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || TM Attorney (section "'''TM Staff and Location Information'''")
 |}
-====StaffOfficialTitle====
+;StaffOfficialTitle
 {|
 |-
 | Plumage key || <code>StaffOfficialTitle</code>
@@ -329,7 +329,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 | TSDR field label || N/A
 |}
 ===Correspondent Data===
-====CorrespondentName====
+;CorrespondentName
 {|
 |-
 | Plumage key || <code>CorrespondentName</code>
@@ -340,7 +340,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Correspondent  (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentOrganization====
+;CorrespondentOrganization
 {|
 |-
 | Plumage key || <code>CorrespondentOrganization</code>
@@ -351,7 +351,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentAddressLine01====
+;CorrespondentAddressLine01
 {|
 |-
 | Plumage key || <code>CorrespondentAddressLine01</code>
@@ -362,7 +362,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentAddressLine02====
+;CorrespondentAddressLine02
 {|
 |-
 | Plumage key || <code>CorrespondentAddressLine02</code>
@@ -373,7 +373,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentAddressCity====
+;CorrespondentAddressCity
 {|
 |-
 | Plumage key || <code>CorrespondentAddressCity</code>
@@ -384,7 +384,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentAddressGeoRegion====
+;CorrespondentAddressGeoRegion
 {|
 |-
 | Plumage key || <code>CorrespondentAddressGeoRegion</code>
@@ -395,7 +395,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentPostalCode====
+;CorrespondentPostalCode
 {|
 |-
 | Plumage key || <code>CorrespondentPostalCode</code>
@@ -406,7 +406,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentCountryCode====
+;CorrespondentCountryCode
 {|
 |-
 | Plumage key || <code>CorrespondentCountryCode</code>
@@ -417,12 +417,12 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentCombinedAddress====
+;CorrespondentCombinedAddress
 {|
 |-
 | Plumage key || <code>CorrespondentCombinedAddress</code>
 |-
-| Description ||  multiple name/address values for correspondent (convenience value);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, seperated by the '/' character.
+| Description ||  multiple name/address values for correspondent (convenience value);<br>CorrespondentName, CorrespondentOrganization, CorrespondentAddressLine01, CorrespondentAddressLine02, CorrespondentAddressCity, CorrespondentAddressGeoRegion, CorrespondentPostalCode and CorrespondentCountryCode, separated by the '/' character.
 |-
 | XML field name || multiple
 |-
@@ -430,7 +430,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | Notes || See section ''Addresses'', above].
 |}
-====CorrespondentPhoneNumber====
+;CorrespondentPhoneNumber
 {|
 |-
 | Plumage key || <code>CorrespondentPhoneNumber</code>
@@ -441,7 +441,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Phone (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentFaxNumber====
+;CorrespondentFaxNumber
 {|
 |-
 | Plumage key || <code>CorrespondentFaxNumber</code>
@@ -452,7 +452,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Fax (section "'''Attorney/Correspondence Information'''")
 |}
-====CorrespondentEmailAddress====
+;CorrespondentEmailAddress
 {|
 |-
 | Plumage key || <code>CorrespondentEmailAddress</code>
@@ -469,161 +469,161 @@ The fields listed here are for purposes of audit, debugging and other documentat
 
 In the descriptions below, "XML file" refers to the XML file containing the TSDR data (generally provided at least initially by the PTO); "XSL file" refers to the XSL file used to transform the XML file; and "Plumage implementation" refers to the callable Plumage program (e.g., [https://github.com/codingatty/Plumage-py Plumage-py] or [https://github.com/codingatty/Plumage-dotnet Plumage-dotnet]).
 
-====DiagnosticInfoXSLTFilename====
+;DiagnosticInfoXSLTFilename
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTFilename</code>
 |-
 | Description ||  name of the XSL file
 |}
-====DiagnosticInfoXSLTLocation====
+;DiagnosticInfoXSLTLocation
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTLocation</code>
 |-
 | Description ||  location of the XSL file
 |}
-====DiagnosticInfoXSLTVersion====
+;DiagnosticInfoXSLTVersion
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTVersion</code>
 |-
 | Description ||  XSL file version information
 |}
-====DiagnosticInfoXSLTDate====
+;DiagnosticInfoXSLTDate
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTDate</code>
 |-
 | Description ||  date of the XSL file 
 |}
-====DiagnosticInfoXSLTFormat====
+;DiagnosticInfoXSLTFormat
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTFormat</code>
 |-
 | Description ||  XML format that the XSL file is designed to parse ("ST.66" or "ST.96")
 |}
-====DiagnosticInfoXSLTAuthor====
+;DiagnosticInfoXSLTAuthor
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTAuthor</code>
 |-
 | Description ||  author of XSL file
 |}
-====DiagnosticInfoXSLTURL====
+;DiagnosticInfoXSLTURL
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTURL</code>
 |-
 | Description ||  URL for XSL file development
 |}
-====DiagnosticInfoXSLTCopyright====
+;DiagnosticInfoXSLTCopyright
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTCopyright</code>
 |-
 | Description ||  copyright information/notice for XSL file 
 |}
-====DiagnosticInfoXSLTLicense====
+;DiagnosticInfoXSLTLicense
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTLicense</code>
 |-
 | Description ||  license information for XSL file 
 |}
-====DiagnosticInfoXSLTLicenseURL====
+;DiagnosticInfoXSLTLicenseURL
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLTLicenseURL</code>
 |-
 | Description ||  license URL for XSL file 
 |}
-====DiagnosticInfoImplementationName====
+;DiagnosticInfoImplementationName
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationName</code>
 |-
 | Description ||  Name of the Plumage implementation (e.g., "Plumage-dotnet", "Plumage-py") 
 |}
-====DiagnosticInfoImplementationVersion====
+;DiagnosticInfoImplementationVersion
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationVersion</code>
 |-
 | Description ||  Plumage implementation version information
 |}
-====DiagnosticInfoImplementationDate====
+;DiagnosticInfoImplementationDate
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationDate</code>
 |-
 | Description ||  date of the Plumage implementation
 |}
-====DiagnosticInfoImplementationAuthor====
+;DiagnosticInfoImplementationAuthor
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationAuthor</code>
 |-
 | Description ||  author of the Plumage implementation
 |}
-====DiagnosticInfoImplementationURL====
+;DiagnosticInfoImplementationURL
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationURL</code>
 |-
 | Description ||  URL for Plumage implementation development
 |}
-====DiagnosticInfoImplementationCopyright====
+;DiagnosticInfoImplementationCopyright
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationCopyright</code>
 |-
 | Description ||  copyright information/notice for Plumage implementation development
 |}
-====DiagnosticInfoImplementationLicense====
+;DiagnosticInfoImplementationLicense
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationLicense</code>
 |-
 | Description ||  license information for Plumage implementation 
 |}
-====DiagnosticInfoImplementationLicenseURL====
+;DiagnosticInfoImplementationLicenseURL
 {|
 |-
 | Plumage key || <code>DiagnosticInfoImplementationLicenseURL</code>
 |-
 | Description ||  license URL for Plumage implementation 
 |}
-====DiagnosticInfoExecutionDateTime====
+;DiagnosticInfoExecutionDateTime
 {|
 |-
 | Plumage key || <code>DiagnosticInfoExecutionDateTime</code>
 |-
 | Description ||  date and time of Plumage execution
 |}
-====DiagnosticInfoXMLSource====
+;DiagnosticInfoXMLSource
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXMLSource</code>
 |-
 | Description ||  source (URL or other location) of XML file 
 |}
-====DiagnosticInfoXSLProcessorVersion====
+;DiagnosticInfoXSLProcessorVersion
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLProcessorVersion</code>
 |-
 | Description ||  version number of XSL processor
 |}
-====DiagnosticInfoXSLProcessorVendor====
+;DiagnosticInfoXSLProcessorVendor
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLProcessorVendor</code>
 |-
 | Description ||  vendor information for XSL processor
 |}
-====DiagnosticInfoXSLProcessorVendorURL====
+;DiagnosticInfoXSLProcessorVendorURL
 {|
 |-
 | Plumage key || <code>DiagnosticInfoXSLProcessorVendorURL</code>
@@ -653,7 +653,7 @@ In Plumage-dotnet, <code>TSDRMulti</code> is represented as type <code>Dictionar
 Each of the lists is documented in further detail below. See "[[Basic examples]]" to see how these lists can be accessed.
 
 ===Mark events===
-====MarkEventEntryNumber====
+;MarkEventEntryNumber
 {|
 |-
 | Plumage key || <code>MarkEventEntryNumber</code>
@@ -664,7 +664,7 @@ Each of the lists is documented in further detail below. See "[[Basic examples]]
 |-
 | TSDR field label || N/A
 |}
-====MarkEventDate====
+;MarkEventDate
 {|
 |-
 | Plumage key || <code>MarkEventDate</code>
@@ -675,7 +675,7 @@ Each of the lists is documented in further detail below. See "[[Basic examples]]
 |-
 | TSDR field label || Date (section "'''Prosecution History'''")
 |}
-====MarkEventDateTruncated====
+;MarkEventDateTruncated
 {|
 |-
 | Plumage key || <code>MarkEventDateTruncated</code>
@@ -686,7 +686,7 @@ Each of the lists is documented in further detail below. See "[[Basic examples]]
 |-
 | TSDR field label || Date (section "'''Prosecution History'''")
 |}
-====MarkEventDescription====
+;MarkEventDescription
 {|
 |-
 | Plumage key || <code>MarkEventDescription</code>
