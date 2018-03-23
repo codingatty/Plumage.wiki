@@ -26,25 +26,26 @@ A complete list of elements returned in the `TSDRData` object can be found in [[
 
 ## Python 
 ```Python
+from __future__ import print_function  # for Python 2 users
 from Plumage import plumage
 t = plumage.TSDRReq()
 t.getTSDRInfo("75181334", "r")   # get info on application ser. no 75/181,334
 tsdrdata=t.TSDRData
 if tsdrdata.TSDRMapIsValid:
-   print "Application serial no: ", tsdrdata.TSDRSingle["ApplicationNumber"]
-   print "Trademark text: ", tsdrdata.TSDRSingle["MarkVerbalElementText"]
-   print "Application filing date: ", tsdrdata.TSDRSingle["ApplicationDate"]
-   print "Registration no: ", tsdrdata.TSDRSingle["RegistrationNumber"]
+   print("Application serial no: ", tsdrdata.TSDRSingle["ApplicationNumber"])
+   print("Trademark text: ", tsdrdata.TSDRSingle["MarkVerbalElementText"])
+   print("Application filing date: ", tsdrdata.TSDRSingle["ApplicationDate"])
+   print("Registration no: ", tsdrdata.TSDRSingle["RegistrationNumber"])
    # Owner info is in most recent (0th) entry in ApplicantList
    applicant_list = tsdrdata.TSDRMulti["ApplicantList"]
    current_owner_info = applicant_list[0]
-   print "Owner:", current_owner_info["ApplicantName"]
-   print "Owner address: ", current_owner_info["ApplicantCombinedAddress"]
+   print("Owner:", current_owner_info["ApplicantName"])
+   print("Owner address: ", current_owner_info["ApplicantCombinedAddress"])
    # Get most recent event: 0th entry in event list
    event_list = tsdrdata.TSDRMulti["MarkEventList"]
    most_recent_event = event_list[0]
-   print "Most recent event: ", most_recent_event["MarkEventDescription"]
-   print "Event date: ", most_recent_event["MarkEventDate"]
+   print("Most recent event: ", most_recent_event["MarkEventDescription"])
+   print("Event date: ", most_recent_event["MarkEventDate"])
 ```
 ## C# 
 ```C#
@@ -151,7 +152,7 @@ t = plumage.TSDRReq()
 application_numbers = ["76535603", "75854426", "86142154", "78790815", "75533975"] 
 for application_number in application_numbers:
     result = t.getTSDRInfo(application_number, "s")
-    print t.TSDRMap["MarkVerbalElementText"]
+    print(t.TSDRMap["MarkVerbalElementText"])
 ```
 This displays:
 ````
