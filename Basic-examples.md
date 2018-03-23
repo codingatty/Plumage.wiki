@@ -151,8 +151,8 @@ A single `TSDRReq` object may be reused to successively query TSDR, as shown in 
 t = plumage.TSDRReq()
 application_numbers = ["76535603", "75854426", "86142154", "78790815", "75533975"] 
 for application_number in application_numbers:
-    result = t.getTSDRInfo(application_number, "s")
-    print(t.TSDRMap["MarkVerbalElementText"])
+  result = t.getTSDRInfo(application_number, "s")
+  print(t.TSDRData.TSDRSingle["MarkVerbalElementText"])
 ```
 This displays:
 ````
