@@ -428,7 +428,7 @@ In Plumage-py <code>TSDRSingle</code> is implemented as a Python <code>dict</cod
 |-
 | TSDR field label || Correspondent: Name/Address (section "'''Attorney/Correspondence Information'''")
 |-
-| Notes || See section ''Addresses'', above].
+| Notes || See section ''Addresses'', above.
 |}
 ;CorrespondentPhoneNumber
 {|
@@ -698,6 +698,107 @@ Each of the lists is documented in further detail below. See "[[Basic examples]]
 | TSDR field label || Description (section "'''Prosecution History'''")
 |}
 ===Applicants===
-(still under construction)
+The ''Applicants'' entries show the then-current applicant at various stages (described by the ''ApplicantDescription'' field) of the trademark prosecution. 
+;ApplicantName
+{|
+|-
+| Plumage key || <code>ApplicantName</code>
+|-
+| Description ||  Applicant name
+|-
+| XML field name || ST66: FreeFormatNameLine<br>ST96: EntityName, if present; otherwise OrganizationStandardName
+|-
+| TSDR field label || N/A
+|}
+;ApplicantDescription
+{|
+|-
+| Plumage key || <code>ApplicantDescription</code>
+|-
+| Description ||  Applicant description; examples include "ORIGINAL APPLICANT", "OWNER AT PUBLICATION", "ORIGINAL REGSITRANT", etc.
+|-
+| XML field name || ST66: PartyTypeDescriptionText<br>ST96: CommentText
+|-
+| TSDR field label || N/A
+|}
+;ApplicantAddressLine01
+{|
+|-
+| Plumage key || <code>ApplicantAddressLine01</code>
+|-
+| Description ||  First line of applicant address
+|-
+| XML field name || ST66: AddressRoom<br>ST96: AddressLineText (sequenceNumber='1')
+|-
+| TSDR field label || N/A
+|}
+;ApplicantAddressLine02
+{|
+|-
+| Plumage key || <code>ApplicantAddressLine02</code>
+|-
+| Description ||  Second line of applicant address
+|-
+| XML field name || ST66: not supported (reported as blank)<br>ST96: AddressLineText (sequenceNumber='2')
+|-
+| TSDR field label || N/A
+|}
+;ApplicantAddressCity
+{|
+|-
+| Plumage key || <code>ApplicantAddressCity</code>
+|-
+| Description ||  Applicant city
+|-
+| XML field name || ST66: AddressCity<br>ST96: CityName
+|-
+| TSDR field label || N/A
+|}
+;ApplicantAddressGeoRegion
+{|
+|-
+| Plumage key || <code>ApplicantAddressGeoRegion</code>
+|-
+| Description ||  Applicant geographical region (generally a state or province)
+|-
+| XML field name || ST66: AddressState<br>ST96: GeographicRegionName
+|-
+| TSDR field label || N/A
+|}
+;ApplicantPostalCode
+{|
+|-
+| Plumage key || <code>ApplicantPostalCode</code>
+|-
+| Description ||  Applicant postal code (e.g., zip code)
+|-
+| XML field name || ST66: AddressPostcode<br>ST96: PostalCode
+|-
+| TSDR field label || N/A
+|}
+;ApplicantCountryCode
+{|
+|-
+| Plumage key || <code>ApplicantCountryCode</code>
+|-
+| Description ||  Applicant country code (ISO 3166)
+|-
+| XML field name || ST66: FormattedAddressCountryCode<br>ST96: CountryCode
+|-
+| TSDR field label || N/A
+|}
+;ApplicantCouApplicantCombinedAddressntryCode
+{|
+|-
+| Plumage key || <code>ApplicantCombinedAddress</code>
+|-
+| Description ||  multiple name and address values for applicant (convenience field); ApplicantAddressLine01, ApplicantAddressLine02, ApplicantAddressCity, ApplicantAddressGeoRegion, ApplicantPostalCode, ApplicantCountryCode, separated by the '/' character
+|-
+| XML field name || multiple
+|-
+| TSDR field label || N/A
+|-
+| Notes || See section ''Addresses'', above.
+|}
 ===Assignments===
 (still under construction)
