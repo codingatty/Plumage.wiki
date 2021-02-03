@@ -29,7 +29,7 @@ A complete list of elements returned in the `TSDRData` object can be found in [[
 from __future__ import print_function  # for Python 2 users
 from Plumage import plumage
 t = plumage.TSDRReq()
-t.getTSDRInfo("75181334", "r")   # get info on application ser. no 75/181,334
+t.getTSDRInfo("75181334", "s")   # get info on application ser. no 75/181,334
 tsdrdata=t.TSDRData
 if tsdrdata.TSDRMapIsValid:
    print("Application serial no: ", tsdrdata.TSDRSingle["ApplicationNumber"])
