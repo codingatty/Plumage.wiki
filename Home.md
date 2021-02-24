@@ -15,7 +15,7 @@ Table of contents
 * [[Data members]]
 * [[Methods]]
 * [[Errors and exceptions]]
-* [[TSDRData contents]] (V1.2.0 and higher)
+* [[TSDRData contents]] 
 * [[License information]]
 * [[FAQ]]
 
