@@ -6,15 +6,11 @@
 <br>
 [[Basic examples]]
 <br>
-[[Data members]]
-<br>
-[[Methods]]
+[[API]]
 <br>
 [[Errors and exceptions]]
 <br>
-[[TSDRMap contents]] (V1.1.0 and lower)
-<br>
-[[TSDRData contents]] (V1.2.0)
+[[TSDRData contents]]
 <br>
 [[License information]]
 <br>
