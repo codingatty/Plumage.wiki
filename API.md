@@ -219,7 +219,7 @@ The **TSDRMap** object contains the data associated with the trademark regsitrat
 * In .Net, the same format is used; it is fomrally declared as `Dictionary<string, List<Dictionary<string, string>>>`.
 * By convention, every top-level key in **TSDRMulti** ends with the characters "List". As of Plumage 1.4. **TSDRMulti** contains the following keys: `MarkEventList`, `ApplicantList`, `InternationalClassDescriptionList`,`DomesticClassDescriptionList` `FirstUseDateList` and `AssignmentList`.
 
-The **TSDRMap** object, with detail on both  **TSDRSingle** and **TSDRMulti**, is detailed at [[TSDRData-contents]].
+The **TSDRMap** object, with detail on both  **TSDRSingle** and **TSDRMulti**, is detailed at [[TSDRData contents]].
 
 For a graphic representation of a typical **TSDRSingle** and **TSDRMulti**, see the example in the [documentation](https://github.com/codingatty/TSDR2JSON/blob/master/DOC.md#sample-output) for **[TSDR2JSON](https://github.com/codingatty/TSDR2JSON)**,, an open-source program that uses Plumage to display information about a particular mark in JSON format.
 
