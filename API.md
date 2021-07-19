@@ -200,7 +200,7 @@ The format of this data is intended to allow it to be loaded into most programs 
 **t.ZipData**
 * A binary representation of the Zip file returned by TSDR, if any, in the format provided by TSDR; or `None`/`null` if no Zip data is present. This field is  set only if the TSDR data was obtained with `setPTOFormat("zip")`. 
 
-### TSDRMap objects
+### TSDRMap
 
 The **TSDRMap** object contains the data associated with the trademark regsitration or application for which TSDR is queried.
 
@@ -210,23 +210,23 @@ The **TSDRMap** object contains the data associated with the trademark regsitrat
 * A boolean value indicating whether the **TSDRSingle** and **TSDRMulti** fields was reliably created.
 
 **TSDRSingle**
-* **TSDRSingle** is a dictionary of attributes that at any one time consists of only one single value for a particular trademark. For example, the key "ApplicationNumber" has a correponding value, which is a string containing the application serial number of the trademark bout which TSDR is being queried.
+* **TSDRSingle** is a dictionary of attributes that at any one time consists of only one single value for a particular trademark. For example, when an trademark application is filed, the USPTO assigns an application serial number to the application. There is only one application number. The key "ApplicationNumber" has a correponding value, which is a string containing the application serial number of the trademark bout which TSDR is being queried.
 * In Python, **TSDRSingle** is a [dictionary](https://docs.python.org/3/tutorial/datastructures.html#dictionaries), each key of which is a `string`, and each corresponding value of which is another `string`. In .Net, the same format is used; it is formally declared as `Dictionary<string, string> `.
 
 **TSDRMulti**
-* **TSDRMulti** is a dictionary of *lists* of dictionaries, each of which is consists of key-value pairs.. TSDRMulti is used where there are (or could be) multiple instances of the same attribute. For example, a trademark may have more than one [class](https://www.uspto.gov/trademarks/search/get-ready-search-classification-and-design#Classification%20find%20trademarks%20used%20on%20goods%20and%20services%20related%20to%20yours)  identifying the types of goods and services associated with it. This means that the 'class" assocaited with the mark cannot be represented by a single value.
+* **TSDRMulti** is a dictionary of *lists* of dictionaries, each of which consists of key-value pairs. TSDRMulti is used where there are (or could be) multiple instances of the same attribute. For example, a trademark may have more than one [class](https://www.uspto.gov/trademarks/search/get-ready-search-classification-and-design#Classification%20find%20trademarks%20used%20on%20goods%20and%20services%20related%20to%20yours)  identifying the types of goods and services associated with it. This means that there is no one "class" associated with the mark, and the assocaited class(es) cannot necessarily be be represented by a single value.
 * In Python, TSDRMulti is a dictionary, each key of which is a string, and each value of which is a [list](https://docs.python.org/3/library/stdtypes.html#sequence-types-list-tuple-range) of dictionaries. Each of those dictionaries represents one of the multiple values that are associated with the mark.
-* In .Net, the same format is used; it is fomrally declared as `Dictionary<string, List<Dictionary<string, string>>>`.
+* In .Net, the same format is used; it is formally declared as `Dictionary<string, List<Dictionary<string, string>>>`.
 * By convention, every top-level key in **TSDRMulti** ends with the characters "List". As of Plumage 1.4. **TSDRMulti** contains the following keys: `MarkEventList`, `ApplicantList`, `InternationalClassDescriptionList`,`DomesticClassDescriptionList` `FirstUseDateList` and `AssignmentList`.
 
 The **TSDRMap** object, with detail on both  **TSDRSingle** and **TSDRMulti**, is detailed at [[TSDRData contents]].
 
-For a graphic representation of a typical **TSDRSingle** and **TSDRMulti**, see the example in the [documentation](https://github.com/codingatty/TSDR2JSON/blob/master/DOC.md#sample-output) for **[TSDR2JSON](https://github.com/codingatty/TSDR2JSON)**,, an open-source program that uses Plumage to display information about a particular mark in JSON format.
+For a graphic representation of a typical **TSDRSingle** and **TSDRMulti**, see the example in the [documentation](https://github.com/codingatty/TSDR2JSON/blob/master/DOC.md#sample-output) for **[TSDR2JSON](https://github.com/codingatty/TSDR2JSON)**, an open-source program that uses Plumage to display information about a particular mark in JSON format.
 
 
 
 
 
-For example, when an trademark application is filed, the USPTO assigns an application serial number to the application. There is only one application number
+
 
 
